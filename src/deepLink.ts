@@ -4,9 +4,9 @@ import { tablePath } from "./utils/tablePath";
 export const DEEP_LINK_SCHEME = "block52";
 
 const HASH = "0x[0-9a-fA-F]{64}";
-const TABLE = new RegExp(`^(${HASH}(?:/t\\d+)?)$`);
+const TABLE = new RegExp(`^(${HASH}(?:[-/]t\\d+)?)$`);
 const TOURNAMENT = new RegExp(`^(${HASH})$`);
-const TABLE_ROUTE = new RegExp(`^/table/${HASH}(?:%2[Ff]t\\d+)?$`);
+const TABLE_ROUTE = new RegExp(`^/table/${HASH}(?:-t\\d+|%2[Ff]t\\d+)?$`);
 const TOURNAMENT_ROUTE = new RegExp(`^/tournament/${HASH}$`);
 
 /**
