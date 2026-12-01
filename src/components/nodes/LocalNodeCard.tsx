@@ -97,11 +97,7 @@ const LocalNodeCard: React.FC<LocalNodeCardProps> = ({ tip }) => {
                     <button type="button" className={`btn-ghost ${styles.action}`} disabled={busy} onClick={install}>
                         {busy ? "Downloading…" : description.action === "download" ? "Download" : "Update"}
                     </button>
-                ) : (
-                    <span className={`${styles.badge} ${description.tone === "ok" ? styles.badgeOk : description.tone === "muted" ? styles.badgeMuted : styles.badgeAttention}`}>
-                        {description.headline}
-                    </span>
-                )}
+                ) : null}
             </div>
         </div>
     );
