@@ -19,12 +19,12 @@ describe("parseDeepLink", () => {
             `https://table/${ID}`,
             `block52://wallet/${ID}`,
             `block52://table/${ID}/extra`,
-            `block52://table/0x1234`,
+            "block52://table/0x1234",
             `block52://table/${ID}-x1`,
             `block52://tournament/${ID}-t1`,
             `block52://user:pw@table/${ID}`,
-            `block52://table/`,
-            `block52://table/%E0%A4%A`,
+            "block52://table/",
+            "block52://table/%E0%A4%A",
             "block52://",
             "not a url",
             ""
@@ -33,8 +33,8 @@ describe("parseDeepLink", () => {
     });
 
     it("cannot be used to reach another route", () => {
-        expect(parseDeepLink(`block52://table/..%2Fwallet`)).toBeNull();
-        expect(parseDeepLink(`block52://table//wallet`)).toBeNull();
+        expect(parseDeepLink("block52://table/..%2Fwallet")).toBeNull();
+        expect(parseDeepLink("block52://table//wallet")).toBeNull();
     });
 });
 
