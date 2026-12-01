@@ -18,7 +18,8 @@ describe("summariseSession", () => {
         expect(summariseSession(base, 12, NOW)).toEqual({
             net: "+$0.36",
             tone: "won",
-            summary: "12 hands · Table 0x684c…c169 · 2h ago"
+            summary: "12 hands · 2h ago",
+            gameId: base.game_id
         });
     });
 
@@ -32,6 +33,7 @@ describe("summariseSession", () => {
     it("shows a session that is still going as in play", () => {
         const open = summariseSession({ ...base, leave_block: undefined, cash_out_amount: undefined }, null, NOW);
         expect(open.net).toBe("In play");
-        expect(open.summary).toBe("Table 0x684c…c169 · 2h ago");
+        expect(open.summary).toBe("2h ago");
+        expect(open.gameId).toBe(base.game_id);
     });
 });

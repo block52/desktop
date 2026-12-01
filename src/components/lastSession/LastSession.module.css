@@ -36,3 +36,17 @@
     line-height: 1.4;
     color: rgb(148, 163, 184);
 }
+
+.table {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgb(148, 163, 184);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.table:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
