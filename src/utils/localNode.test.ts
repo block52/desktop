@@ -27,6 +27,7 @@ describe("describeLocalNode", () => {
         const d = describeLocalNode(down, current, 1_328_000);
         expect(d.state).toBe("not-running");
         expect(d.detail).toContain(START_COMMAND);
+        expect(d.tone).toBe("bad");
     });
     it("offers the update before the start when the binary is behind", () => {
         expect(describeLocalNode(down, { installed: "0.1.211", latest: "0.1.213" }, null)).toMatchObject({ state: "not-running", action: "update" });
@@ -36,10 +37,10 @@ describe("describeLocalNode", () => {
     });
     it("spots a node stuck behind after a missed upgrade", () => {
         const d = describeLocalNode(running({ height: 1_327_600, runningVersion: "0.1.211" }), { installed: "0.1.211", latest: "0.1.213" }, 1_328_100);
-        expect(d).toMatchObject({ state: "stalled", action: "update" });
+        expect(d).toMatchObject({ state: "stalled", action: "update", tone: "bad" });
     });
     it("calls a node that is catching up syncing", () => {
-        expect(describeLocalNode(running({ catchingUp: true, height: 1_000_000 }), current, 1_328_000).state).toBe("syncing");
+        expect(describeLocalNode(running({ catchingUp: true, height: 1_000_000 }), current, 1_328_000).tone).toBe("attention");
     });
     it("reports in sync within a few blocks of the tip", () => {
         expect(describeLocalNode(running({ height: 1_327_995 }), current, 1_328_000)).toMatchObject({ state: "synced", tone: "ok", action: null });

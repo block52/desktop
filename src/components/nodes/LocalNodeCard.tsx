@@ -78,6 +78,13 @@ const LocalNodeCard: React.FC<LocalNodeCardProps> = ({ tip }) => {
         <div className={`pane-lite ${styles.panel}`} data-testid="local-node-card">
             <span className="section-label">Your node</span>
             <div className={styles.body}>
+                <span
+                    className={`${styles.light} ${styles[`light_${description.tone}`]} ${description.state === "syncing" ? styles.pulse : ""}`}
+                    data-testid="local-node-light"
+                    data-tone={description.tone}
+                    role="img"
+                    aria-label={description.headline}
+                />
                 <div className={styles.text}>
                     <span className={styles.headline}>{description.headline}</span>
                     <span className={styles.detail}>{description.detail}</span>
@@ -91,7 +98,7 @@ const LocalNodeCard: React.FC<LocalNodeCardProps> = ({ tip }) => {
                         {busy ? "Downloading…" : description.action === "download" ? "Download" : "Update"}
                     </button>
                 ) : (
-                    <span className={`${styles.badge} ${description.tone === "ok" ? styles.badgeOk : description.tone === "attention" ? styles.badgeAttention : styles.badgeMuted}`}>
+                    <span className={`${styles.badge} ${description.tone === "ok" ? styles.badgeOk : description.tone === "muted" ? styles.badgeMuted : styles.badgeAttention}`}>
                         {description.headline}
                     </span>
                 )}

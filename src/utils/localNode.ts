@@ -33,7 +33,7 @@ export interface LocalNodeDescription {
     headline: string;
     detail: string;
     /** The tone the badge takes. */
-    tone: "ok" | "attention" | "muted";
+    tone: "ok" | "attention" | "bad" | "muted";
     /** An action the card offers, when there is one. */
     action: "update" | "download" | null;
 }
@@ -79,7 +79,7 @@ export function describeLocalNode(probe: LocalNodeProbe, binary: BinaryFacts, ti
             detail: behindBinary
                 ? `pokerchaind ${binary.installed} is installed but ${binary.latest} is out. Update it, then start the node.`
                 : `Start it with: ${START_COMMAND}`,
-            tone: "attention",
+            tone: "bad",
             action: behindBinary ? "update" : null
         };
     }
@@ -94,7 +94,7 @@ export function describeLocalNode(probe: LocalNodeProbe, binary: BinaryFacts, ti
             detail: behindBinary
                 ? `It is running ${probe.runningVersion ?? "an older version"} and the chain has moved to ${binary.latest}. Update, then re-sync with state sync.`
                 : "It is not following the chain. This usually means it missed a chain upgrade: update, then re-sync with state sync.",
-            tone: "attention",
+            tone: "bad",
             action: behindBinary ? "update" : null
         };
     }
