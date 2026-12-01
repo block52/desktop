@@ -19,6 +19,7 @@ import { SlidingTabs } from "@block52/ui-sdk";
 import { tournamentIdOf } from "../../utils/tournaments";
 import TournamentList, { TournamentLookupHint } from "./TournamentList";
 import styles from "./TableList.module.css";
+import { tablePath } from "../../utils/tablePath";
 
 function microToUsdc(micro: string): string {
     return (Number(micro) / Math.pow(10, COSMOS_CONSTANTS.USDC_DECIMALS)).toFixed(2);
@@ -253,7 +254,7 @@ const TableList: React.FC<TableListProps> = ({ search }) => {
                             <div
                                 key={game.gameId}
                                 className={`row-hover ${styles.row}${isMine(game) ? ` ${styles.rowMine}` : ""}`}
-                                onClick={() => navigate(`/table/${game.gameId}`)}
+                                onClick={() => navigate(tablePath(game.gameId))}
                             >
                                 <div className={styles.identity}>
                                     <span className={styles.feltIcon} />
@@ -297,7 +298,7 @@ const TableList: React.FC<TableListProps> = ({ search }) => {
                                         className={`btn-ghost ${styles.actionButton}`}
                                         onClick={e => {
                                             e.stopPropagation();
-                                            navigate(`/table/${game.gameId}`);
+                                            navigate(tablePath(game.gameId));
                                         }}
                                     >
                                         {actionLabel}
@@ -391,7 +392,7 @@ const TableList: React.FC<TableListProps> = ({ search }) => {
                     onClose={() => setShowCreateModal(false)}
                     onCreated={async (gameId: string) => {
                         await refetch();
-                        navigate(`/table/${gameId}`);
+                        navigate(tablePath(gameId));
                     }}
                 />
             )}

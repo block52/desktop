@@ -6,6 +6,7 @@ import { CopyButton } from "@block52/ui-sdk";
 import { playerInitials } from "./Players";
 import PlayerNotesPanel from "../../components/players/PlayerNotesPanel";
 import styles from "./Players.module.css";
+import { tablePath } from "../../utils/tablePath";
 
 /** Indexer percentage fields are integers scaled x100 (2550 = 25.5%). With no hands there is no share to show. */
 function scaledPercent(value: number, hands: number): string {
@@ -107,7 +108,7 @@ const PlayerProfile: React.FC<{ address: string }> = ({ address }) => {
                             const out = session.cash_out_amount;
                             return (
                                 <div key={`${session.game_id}-${session.join_block}`} className={`row-hover ${styles.grid} ${styles.sessionGrid} ${styles.row}`}>
-                                    <Link to={`/table/${session.game_id}`} className={styles.gameId} title={session.game_id}>
+                                    <Link to={tablePath(session.game_id)} className={styles.gameId} title={session.game_id}>
                                         {session.game_id}
                                     </Link>
                                     <span className={`${styles.num} ${styles.mono} ${styles.hideNarrow}`}>{session.join_block.toLocaleString()}</span>

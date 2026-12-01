@@ -1,10 +1,12 @@
+import { tablePath } from "./utils/tablePath";
+
 /** The URL scheme the OS hands to this app: block52://table/<id> and block52://tournament/<id>. */
 export const DEEP_LINK_SCHEME = "block52";
 
 const HASH = "0x[0-9a-fA-F]{64}";
-const TABLE = new RegExp(`^(${HASH}(?:-t\\d+)?)$`);
+const TABLE = new RegExp(`^(${HASH}(?:/t\\d+)?)$`);
 const TOURNAMENT = new RegExp(`^(${HASH})$`);
-const TABLE_ROUTE = new RegExp(`^/table/${HASH}(?:-t\\d+)?$`);
+const TABLE_ROUTE = new RegExp(`^/table/${HASH}(?:%2[Ff]t\\d+)?$`);
 const TOURNAMENT_ROUTE = new RegExp(`^/tournament/${HASH}$`);
 
 /**
@@ -26,7 +28,7 @@ export function parseDeepLink(raw: string): string | null {
     } catch {
         return null;
     }
-    if (kind === "table" && TABLE.test(id)) return `/table/${id.toLowerCase()}`;
+    if (kind === "table" && TABLE.test(id)) return tablePath(id.toLowerCase());
     if (kind === "tournament" && TOURNAMENT.test(id)) return `/tournament/${id.toLowerCase()}`;
     return null;
 }

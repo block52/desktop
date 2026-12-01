@@ -6,7 +6,7 @@ const ID = `0x${"6c".repeat(32)}`;
 describe("parseDeepLink", () => {
     it("opens a table, a tournament table and a tournament", () => {
         expect(parseDeepLink(`block52://table/${ID}`)).toBe(`/table/${ID}`);
-        expect(parseDeepLink(`block52://table/${ID}-t3`)).toBe(`/table/${ID}-t3`);
+        expect(parseDeepLink(`block52://table/${ID}/t3`)).toBe(`/table/${ID}%2Ft3`);
         expect(parseDeepLink(`block52://tournament/${ID}`)).toBe(`/tournament/${ID}`);
     });
 
@@ -50,6 +50,8 @@ describe("isDeepLinkRoute", () => {
         expect(isDeepLinkRoute(`/table/${ID}`)).toBe(true);
         expect(isDeepLinkRoute(`/tournament/${ID}`)).toBe(true);
         expect(isDeepLinkRoute(`/tournament/${ID}-t1`)).toBe(false);
+        expect(isDeepLinkRoute(`/table/${ID}%2Ft1`)).toBe(true);
+        expect(isDeepLinkRoute(`/table/${ID}/t1`)).toBe(false);
         expect(isDeepLinkRoute("/wallet")).toBe(false);
         expect(isDeepLinkRoute(42)).toBe(false);
     });

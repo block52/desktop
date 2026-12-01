@@ -9,6 +9,7 @@ import { deepLinkFor } from "../../deepLink";
 import { blindLines, entrantCount, isRegistered, mySeat, startLabel, totalCost, tournamentIdOf, tournamentStatusLabel, usdc } from "../../utils/tournaments";
 import TournamentCountdown from "../../components/tournament/TournamentCountdown";
 import styles from "./Tournament.module.css";
+import { tablePath } from "../../utils/tablePath";
 
 const POLL_MS = 10_000;
 const LEVELS_SHOWN = 4;
@@ -90,7 +91,7 @@ const Tournament: React.FC = () => {
                             {seat.seat !== null ? `, seat ${seat.seat}` : ""} · stack {seat.stack}
                         </span>
                     </div>
-                    <button type="button" className="btn-glow btn-pill" onClick={() => navigate(`/table/${myTableId}`)}>
+                    <button type="button" className="btn-glow btn-pill" onClick={() => navigate(tablePath(myTableId))}>
                         Go to your table
                     </button>
                 </div>
@@ -141,7 +142,7 @@ const Tournament: React.FC = () => {
                     <span className="section-label">Tables</span>
                     {tournament.tables.filter(table => !table.broken).map(table => (
                         <div key={table.tableId} className={table.tableId === myTableId ? `${styles.line} ${styles.mine}` : styles.line}>
-                            <button type="button" className={styles.link} onClick={() => navigate(`/table/${table.tableId}`)}>
+                            <button type="button" className={styles.link} onClick={() => navigate(tablePath(table.tableId))}>
                                 Table {table.ordinal}
                             </button>
                             <span>
