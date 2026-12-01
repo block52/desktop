@@ -10,6 +10,7 @@ import { getCosmosAddress } from "../../utils/cosmos/storage";
 import NodeStats from "../../components/nodes/NodeStats";
 import RunNodeGuide, { buildSeeds, isLoopbackUrl } from "../../components/nodes/RunNodeGuide";
 import NodeVersions from "../../components/nodes/NodeVersions";
+import LocalNodeCard from "../../components/nodes/LocalNodeCard";
 import NodeDetailsModal from "../../components/nodes/NodeDetailsModal";
 import BondValidatorForm, { type BondPayload } from "../../components/nodes/BondValidatorForm";
 import styles from "./Nodes.module.css";
@@ -191,6 +192,10 @@ const Nodes: React.FC = () => {
         [currentNetwork, showSuccess, showError]
     );
 
+    const chainTip = useMemo(() => {
+        const heights = remoteEntries.filter(e => e.online && e.blockHeight !== null).map(e => Number(e.blockHeight));
+        return heights.length === 0 ? null : Math.max(...heights);
+    }, [remoteEntries]);
     const healthy = entries.filter(e => e.online).length;
     const total = entries.length;
     const validatorsCount = earningsError === "" ? validatorEarnings.length : entries.filter(e => e.isValidator).length;
@@ -272,6 +277,7 @@ const Nodes: React.FC = () => {
 
             {tab === "nodes" && (
                 <>
+                    <LocalNodeCard tip={chainTip} />
                     <NodeStats healthy={healthy} total={total} validators={validatorsCount} sync={syncCount} />
 
                     <div className={`pane-lite ${styles.panel}`}>
