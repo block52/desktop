@@ -6,6 +6,7 @@ import cardAceSpadesUrl from "../../assets/lobby/card-ace-spades.svg";
 import cardKingSpadesUrl from "../../assets/lobby/card-king-spades.svg";
 import cardNineHeartsUrl from "../../assets/lobby/card-nine-hearts.svg";
 import styles from "./FeaturedTable.module.css";
+import { tablePath } from "../../utils/tablePath";
 
 interface FeaturedTableProps {
     game: GameWithFormat | null;
@@ -58,7 +59,7 @@ const FeaturedTable: React.FC<FeaturedTableProps> = ({ game }) => {
             <div className={styles.footer}>
                 <button
                     className={`${isFull ? "btn-ghost" : "btn-glow shimmer-hover"} ${styles.registerButton}`}
-                    onClick={() => navigate(`/table/${game.gameId}`)}
+                    onClick={() => navigate(tablePath(game.gameId))}
                 >
                     {isFull ? "Watch" : `Register · $${buyInUsdc}`}
                 </button>
