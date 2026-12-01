@@ -9,6 +9,7 @@ import { getCosmosClient, getSigningClient } from "../../utils/cosmos/client";
 import { getCosmosAddress } from "../../utils/cosmos/storage";
 import NodeStats from "../../components/nodes/NodeStats";
 import RunNodeGuide, { buildSeeds, isLoopbackUrl } from "../../components/nodes/RunNodeGuide";
+import { protocolFeeShare } from "../../utils/validatorShare";
 import NodeVersions from "../../components/nodes/NodeVersions";
 import LocalNodeCard from "../../components/nodes/LocalNodeCard";
 import NodeDetailsModal from "../../components/nodes/NodeDetailsModal";
@@ -298,12 +299,12 @@ const Nodes: React.FC = () => {
 
                     <div className={`pane-lite ${styles.panel}`}>
                         <div className={styles.panelHeader}>
-                            <span className="section-label">Validator Earnings</span>
+                            <span className="section-label">Validators</span>
                         </div>
                         <div className={styles.earningHeader}>
                             <span className="section-label">Validator</span>
                             <span className="section-label">Bonded USDC (split weight)</span>
-                            <span className="section-label">Protocol-fee Earnings</span>
+                            <span className="section-label">Share of each protocol fee</span>
                         </div>
                         {earningsLoading && validatorEarnings.length === 0 && (
                             <div className={styles.stateBox}>
@@ -328,7 +329,7 @@ const Nodes: React.FC = () => {
                                     <span className={styles.nodeEndpoints}>{shortOper(v.operatorAddress)}</span>
                                 </div>
                                 <span className={styles.earningValue}>${v.bondedUsdc.toFixed(2)}</span>
-                                <span className={styles.earningSoon}>Coming soon</span>
+                                <span className={styles.earningValue}>{protocolFeeShare(v.bondedUsdc, totalBondedUsdc)}</span>
                             </div>
                         ))}
                     </div>

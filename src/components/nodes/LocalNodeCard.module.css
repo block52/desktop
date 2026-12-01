@@ -35,14 +35,3 @@
 
 .action { flex-shrink: 0; }
 
-.badge {
-    flex-shrink: 0;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 500;
-    white-space: nowrap;
-}
-.badgeOk { background: hsl(150 50% 40% / 0.16); color: hsl(150 55% 70%); }
-.badgeAttention { background: hsl(263 83% 58% / 0.16); color: hsl(263 83% 80%); }
-.badgeMuted { background: hsl(245 22% 20%); color: hsl(215 20% 60%); }
