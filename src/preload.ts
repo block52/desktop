@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import type { WalletBridge } from "./wallet/types";
 import type { UpdateInfo } from "./updates/updateCheck";
 import type { HandSearchResult } from "./indexer/handSearch";
+import type { GoEquityRequest, GoEquityResult } from "./utils/goEquity";
 
 const wallet: WalletBridge = {
     status: () => ipcRenderer.invoke("wallet:status"),
@@ -40,6 +41,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
     openExternal: (url: string) => ipcRenderer.send("open-external", url),
     platform: process.platform,
     wallet,
+    equity: {
+        calculate: (request: GoEquityRequest): Promise<GoEquityResult> => ipcRenderer.invoke("equity:calculate", request),
+    },
     menu: {
         onNavigate: (listener: (route: string) => void) => {
             const handler = (_event: unknown, route: unknown) => {

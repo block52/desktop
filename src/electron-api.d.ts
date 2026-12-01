@@ -3,6 +3,7 @@ import type { UpdateInfo } from "./updates/updateCheck";
 import type { HandSearchResult } from "./indexer/handSearch";
 import type { PlayersBridge } from "./players/types";
 import type { BinaryStatus } from "./binaries/binaryRelease";
+import type { GoEquityRequest, GoEquityResult } from "./utils/goEquity";
 
 declare global {
     interface Window {
@@ -11,6 +12,10 @@ declare global {
             openExternal: (url: string) => void;
             platform?: string;
             wallet: WalletBridge;
+            /** Each hand's share of the pot, computed in the Go sidecar. */
+            equity?: {
+                calculate: (request: GoEquityRequest) => Promise<GoEquityResult>;
+            };
             menu?: {
                 /** The window menu asked to open a screen. Returns an unsubscribe function. */
                 onNavigate: (listener: (route: string) => void) => () => void;

@@ -11,6 +11,7 @@
 //	{"id":2,"method":"generate","bits":256}                 -> {"id":2,"result":{"mnemonic":"...","address":"b52..."}}
 //	{"id":3,"method":"validateMnemonic","mnemonic":"..."}   -> {"id":3,"result":{"valid":true}}
 //	{"id":4,"method":"signQuery","mnemonic":"...","timestamp":123} -> {"id":4,"result":{"signature":"0x..."}}
+//	{"id":5,"method":"equity","hands":[["AS","AH"],["KS","KH"]],"board":[],"iterations":5000,"equitySeed":7} -> {"id":5,"result":{"winPercentages":[..],"tiePercentage":..,"exact":false,"runouts":5000}}
 //
 // Errors come back as {"id":N,"error":"message"}.
 package main
@@ -66,6 +67,14 @@ type request struct {
 	// recentBlocks: the last-N-blocks window, polled from Tendermint RPC.
 	RPC   string `json:"rpc"`
 	Count int    `json:"count"`
+
+	// equity: each hand's share of the pot from the known cards (see equity.go).
+	Variant    string     `json:"variant"`
+	Hands      [][]string `json:"hands"`
+	Board      []string   `json:"board"`
+	Dead       []string   `json:"dead"`
+	Iterations int        `json:"iterations"`
+	EquitySeed int64      `json:"equitySeed"`
 }
 
 type response struct {
@@ -80,6 +89,10 @@ func main() {
 	out := bufio.NewWriter(os.Stdout)
 	defer out.Flush()
 
+	// In-flight equity calls finish (and answer) before the process exits when stdin closes.
+	var inflight sync.WaitGroup
+	defer inflight.Wait()
+
 	for in.Scan() {
 		line := in.Bytes()
 		if len(line) == 0 {
@@ -88,6 +101,17 @@ func main() {
 		var req request
 		if err := json.Unmarshal(line, &req); err != nil {
 			writeResponse(out, response{Error: "bad request: " + err.Error()})
+			continue
+		}
+		if req.Method == "equity" {
+			// Equity is the one slow, CPU-bound call (it uses several cores for up to a few hundred
+			// milliseconds). Run it on its own goroutine so a signature or broadcast queued behind it is
+			// not held up; every other method stays in arrival order.
+			inflight.Add(1)
+			go func() {
+				defer inflight.Done()
+				writeResponse(out, handle(req))
+			}()
 			continue
 		}
 		writeResponse(out, handle(req))
@@ -139,6 +163,9 @@ func handle(req request) response {
 
 	case "recentBlocks":
 		return recentBlocks(req)
+
+	case "equity":
+		return equity(req)
 
 	default:
 		return response{ID: req.ID, Error: fmt.Sprintf("unknown method %q", req.Method)}
@@ -287,7 +314,12 @@ func parseGRPC(endpoint string) (target string, useTLS bool) {
 	}
 }
 
+// outMu keeps one response line whole when the equity goroutines and the main loop write at once.
+var outMu sync.Mutex
+
 func writeResponse(out *bufio.Writer, resp response) {
+	outMu.Lock()
+	defer outMu.Unlock()
 	b, err := json.Marshal(resp)
 	if err != nil {
 		b, _ = json.Marshal(response{ID: resp.ID, Error: "encode failed"})
