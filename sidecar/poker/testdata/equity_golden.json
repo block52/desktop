@@ -1,0 +1,530 @@
+{
+ "sdk": "poker-vm-sdk calculateMultiPlayerEquity",
+ "spots": [
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "AH"
+    ],
+    [
+     "KS",
+     "KH"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    82.67,
+    17.33
+   ],
+   "sdkTiePercentage": 0.55
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "KS"
+    ],
+    [
+     "QH",
+     "QD"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    46.12,
+    53.88
+   ],
+   "sdkTiePercentage": 0.38
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "7H",
+     "2D"
+    ],
+    [
+     "AC",
+     "KC"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    30.77,
+    69.23
+   ],
+   "sdkTiePercentage": 0.47
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "JH",
+     "TH"
+    ],
+    [
+     "AD",
+     "9S"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    47.53,
+    52.47
+   ],
+   "sdkTiePercentage": 0.41
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "8C",
+     "8D"
+    ],
+    [
+     "AH",
+     "QH"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    52.48,
+    47.52
+   ],
+   "sdkTiePercentage": 0.36
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "AH"
+    ],
+    [
+     "KS",
+     "KH"
+    ],
+    [
+     "QS",
+     "QH"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    67.55,
+    17.34,
+    15.11
+   ],
+   "sdkTiePercentage": 0.59
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "KD"
+    ],
+    [
+     "9H",
+     "9D"
+    ],
+    [
+     "7S",
+     "6S"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    38.38,
+    42.14,
+    19.49
+   ],
+   "sdkTiePercentage": 0.28
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AC",
+     "AD"
+    ],
+    [
+     "KC",
+     "KD"
+    ],
+    [
+     "QC",
+     "QD"
+    ],
+    [
+     "JC",
+     "JD"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    54.99,
+    17.46,
+    14.69,
+    12.86
+   ],
+   "sdkTiePercentage": 0.67
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "KS"
+    ],
+    [
+     "QH",
+     "QD"
+    ]
+   ],
+   "board": [
+    "2S",
+    "7S",
+    "JC"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    54.48,
+    45.52
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "KS"
+    ],
+    [
+     "QH",
+     "QD"
+    ]
+   ],
+   "board": [
+    "2S",
+    "7S",
+    "JC",
+    "9S"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    100,
+    0
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AS",
+     "KS"
+    ],
+    [
+     "QH",
+     "QD"
+    ]
+   ],
+   "board": [
+    "2S",
+    "7S",
+    "JC",
+    "9S",
+    "3D"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    100,
+    0
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "9H",
+     "9D"
+    ],
+    [
+     "AC",
+     "KC"
+    ],
+    [
+     "JS",
+     "TS"
+    ]
+   ],
+   "board": [
+    "9C",
+    "8S",
+    "2D"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    69.96,
+    3.13,
+    26.9
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AH",
+     "5H"
+    ],
+    [
+     "KD",
+     "KC"
+    ]
+   ],
+   "board": [
+    "4H",
+    "3H",
+    "KS",
+    "2C"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    79.61,
+    20.39
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AH",
+     "AD"
+    ],
+    [
+     "AC",
+     "AS"
+    ]
+   ],
+   "board": [
+    "2H",
+    "7D",
+    "9C"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    50,
+    50
+   ],
+   "sdkTiePercentage": 100
+  },
+  {
+   "variant": "texas-holdem",
+   "hands": [
+    [
+     "AH",
+     "KD"
+    ],
+    [
+     "AC",
+     "KS"
+    ]
+   ],
+   "board": [
+    "2H",
+    "7D",
+    "9C",
+    "4S",
+    "5S"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    50,
+    50
+   ],
+   "sdkTiePercentage": 100
+  },
+  {
+   "variant": "omaha",
+   "hands": [
+    [
+     "AS",
+     "AH",
+     "KS",
+     "KH"
+    ],
+    [
+     "QS",
+     "QH",
+     "JS",
+     "JH"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    71.08,
+    28.92
+   ],
+   "sdkTiePercentage": 0.01
+  },
+  {
+   "variant": "omaha",
+   "hands": [
+    [
+     "AS",
+     "KS",
+     "7D",
+     "2C"
+    ],
+    [
+     "QH",
+     "QD",
+     "TH",
+     "9H"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    44.33,
+    55.67
+   ],
+   "sdkTiePercentage": 0.02
+  },
+  {
+   "variant": "omaha",
+   "hands": [
+    [
+     "AS",
+     "AH",
+     "KS",
+     "KH"
+    ],
+    [
+     "QS",
+     "QH",
+     "JS",
+     "JH"
+    ],
+    [
+     "9C",
+     "9D",
+     "8C",
+     "8D"
+    ]
+   ],
+   "board": [],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    45.63,
+    21.19,
+    33.17
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "omaha",
+   "hands": [
+    [
+     "AS",
+     "KS",
+     "QD",
+     "JD"
+    ],
+    [
+     "9H",
+     "9D",
+     "8H",
+     "7H"
+    ]
+   ],
+   "board": [
+    "TS",
+    "2S",
+    "6D"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    68.22,
+    31.78
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "omaha",
+   "hands": [
+    [
+     "AS",
+     "KS",
+     "QD",
+     "JD"
+    ],
+    [
+     "9H",
+     "9D",
+     "8H",
+     "7H"
+    ]
+   ],
+   "board": [
+    "TS",
+    "2S",
+    "6D",
+    "3S"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    100,
+    0
+   ],
+   "sdkTiePercentage": 0
+  },
+  {
+   "variant": "omaha",
+   "hands": [
+    [
+     "AH",
+     "2H",
+     "KC",
+     "KD"
+    ],
+    [
+     "QS",
+     "QD",
+     "JC",
+     "TC"
+    ]
+   ],
+   "board": [
+    "3H",
+    "4H",
+    "KS",
+    "9D",
+    "7C"
+   ],
+   "sims": 300000,
+   "sdkWinPercentages": [
+    100,
+    0
+   ],
+   "sdkTiePercentage": 0
+  }
+ ]
+}

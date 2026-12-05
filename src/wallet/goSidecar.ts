@@ -4,6 +4,7 @@ import { createInterface } from "node:readline";
 import path from "node:path";
 import { app } from "electron";
 import { sidecarBinaryName } from "./sidecarBinary";
+import type { GoEquityRequest, GoEquityResult } from "../utils/goEquity";
 
 /**
  * Client for the Go wallet sidecar (`sidecar/`, built to a `b52-wallet` binary).
@@ -139,6 +140,19 @@ export class WalletSidecar {
      */
     async recentBlocks(rpc: string, count: number): Promise<{ latest: number; blocks: SidecarBlock[] }> {
         return (await this.call("recentBlocks", { rpc, count })) as { latest: number; blocks: SidecarBlock[] };
+    }
+
+    /**
+     * Each hand's share of the pot for the known cards, from the Go sidecar's copy of the engine's evaluator
+     * (every runout counted when there are few, otherwise `iterations` random ones from `seed`).
+     */
+    async equity(request: GoEquityRequest): Promise<GoEquityResult> {
+        return (await this.call("equity", {
+            hands: request.hands,
+            board: request.board,
+            iterations: request.iterations,
+            equitySeed: request.seed,
+        })) as GoEquityResult;
     }
 
     stop(): void {

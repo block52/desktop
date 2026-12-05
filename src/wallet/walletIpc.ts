@@ -5,6 +5,7 @@ import { WalletVault } from "./vault";
 import { WalletSigner } from "./signer";
 import { WalletSidecar } from "./goSidecar";
 import { goSignerOn } from "./goSignerFlag";
+import { isGoEquityRequest } from "../utils/goEquity";
 import { createGpgTool, fingerprintOfArmored } from "./pgp";
 import { findPgpKey } from "./pgpKeyServer";
 import { EthWallet } from "./ethWallet";
@@ -168,6 +169,12 @@ export function registerWalletIpc(): { lockWallet: () => void } {
     });
 
     handle("wallet:lock", async () => lockNow());
+
+    // Equity is pure maths on cards the table already shows; it touches no wallet material.
+    handle("equity:calculate", async (request: unknown) => {
+        if (!isGoEquityRequest(request)) throw new Error("Invalid equity request.");
+        return sidecar.equity(request);
+    });
 
     // Pure wallet crypto — generate, derive the address, validate and the
     // table-query signature — runs in the Go sidecar (github.com/block52/pokerchain-go-client),
