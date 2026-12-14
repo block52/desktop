@@ -1,6 +1,7 @@
 import type { WalletBridge } from "./wallet/types";
 import type { UpdateInfo } from "./updates/updateCheck";
 import type { HandSearchResult } from "./indexer/handSearch";
+import type { IndexerRead, IndexerReadResult } from "./indexer/indexerReads";
 import type { PlayersBridge } from "./players/types";
 import type { BinaryStatus } from "./binaries/binaryRelease";
 import type { GoEquityRequest, GoEquityResult } from "./utils/goEquity";
@@ -33,6 +34,8 @@ declare global {
                 isSearchAvailable: () => Promise<boolean>;
                 /** Hands whose table id or a player's address contains `text`, through the indexer's GraphQL API. */
                 searchHands: (text: string, limit: number, offset: number) => Promise<HandSearchResult>;
+                /** One of the app's named indexer reads, through the indexer's GraphQL API. */
+                read: (read: IndexerRead) => Promise<IndexerReadResult>;
             };
             /** Local, private player notes/nicknames/tags (SQLite in the main process). */
             players?: PlayersBridge;

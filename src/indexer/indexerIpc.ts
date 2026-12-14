@@ -2,6 +2,8 @@ import { BrowserWindow, ipcMain, net } from "electron";
 import type { IpcMainInvokeEvent } from "electron";
 import { searchHands } from "./handSearch";
 import type { HandSearchResult } from "./handSearch";
+import { runIndexerRead } from "./indexerReads";
+import type { IndexerReadResult } from "./indexerReads";
 
 const DEFAULT_INDEXER_URL = "https://indexer.block52.xyz";
 
@@ -10,8 +12,9 @@ function setting(value: unknown): string | null {
 }
 
 /**
- * Search through the indexer's GraphQL API. The API key is injected at build time (VITE_INDEXER_API_KEY) and stays in
- * the main process: the page asks for a search by name and never sees the key or sends its own queries.
+ * Search and reads through the indexer's GraphQL API. The API key is injected at build time (VITE_INDEXER_API_KEY) and
+ * stays in the main process: the page asks for a search or a read by name and never sees the key or sends its own
+ * queries.
  */
 export function registerIndexerIpc(): void {
     const apiKey = setting(import.meta.env.VITE_INDEXER_API_KEY);
@@ -29,5 +32,12 @@ export function registerIndexerIpc(): void {
         if (apiKey === null) return { available: false };
         const result = await searchHands({ indexerUrl, apiKey, fetch: (url, init) => net.fetch(url, init) }, text, limit, offset);
         return { available: true, ...result };
+    });
+
+    ipcMain.handle("indexer:read", async (event, read: unknown): Promise<IndexerReadResult> => {
+        if (!trusted(event)) throw new Error("Untrusted caller.");
+        if (apiKey === null) return { available: false };
+        const data = await runIndexerRead({ indexerUrl, apiKey, fetch: (url, init) => net.fetch(url, init) }, read);
+        return { available: true, data };
     });
 }

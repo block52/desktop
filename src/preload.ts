@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import type { WalletBridge } from "./wallet/types";
 import type { UpdateInfo } from "./updates/updateCheck";
 import type { HandSearchResult } from "./indexer/handSearch";
+import type { IndexerRead, IndexerReadResult } from "./indexer/indexerReads";
 import type { GoEquityRequest, GoEquityResult } from "./utils/goEquity";
 
 const wallet: WalletBridge = {
@@ -74,6 +75,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
         isSearchAvailable: (): Promise<boolean> => ipcRenderer.invoke("indexer:search-available"),
         searchHands: (text: string, limit: number, offset: number): Promise<HandSearchResult> =>
             ipcRenderer.invoke("indexer:search-hands", text, limit, offset),
+        read: (read: IndexerRead): Promise<IndexerReadResult> => ipcRenderer.invoke("indexer:read", read),
     },
     binaries: {
         status: () => ipcRenderer.invoke("binaries:status"),
