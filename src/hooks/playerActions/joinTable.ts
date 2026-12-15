@@ -4,7 +4,7 @@ import type { JoinTableResult } from "../../types";
 import type { JoinTableOptions } from "./types";
 import { withMoneyMoverRetry } from "../../utils/cosmos/client";
 import { goSignerEnabled, goBroadcast } from "./goSigner";
-import { parseUsdcToMicro } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import { hasValue, isNullish } from "@block52/ui-sdk";
 
 /**

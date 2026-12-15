@@ -20,7 +20,8 @@ import { leaveTable } from "../../hooks/playerActions/leaveTable";
 import { useAutoDeal } from "../../hooks/playerActions/useAutoDeal";
 import { useAutoPostBlinds } from "../../hooks/playerActions/useAutoPostBlinds";
 import { useAutoNewHand } from "../../hooks/playerActions/useAutoNewHand";
-import { microToDecimal, parseUsdcToMicro } from "../../utils/currency";
+import { microToDecimal } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import { getCosmosAddress } from "../../utils/cosmos/storage";
 import type { PlayerActionResult, JoinTableResult, LeaveTableResult } from "../../types";
 import { TableHeader } from "../../components/table/TableHeader";
@@ -56,7 +57,7 @@ import { getPlayerActionDisplay } from "../../utils/playerActionDisplay";
 import { sitOut } from "../../hooks/playerActions/sitOut";
 import { useAutoSitOutNextBB } from "../../hooks/playerActions/useAutoSitOutNextBB";
 import { describeHandStrength } from "../../utils/handStrength";
-import { isCheckFreeForPlayer } from "../../utils/checkFree";
+import { isCheckFreeForPlayer } from "@block52/poker-ui-core/utils/chipUtils";
 import { loadTableTheme, nextTableTheme, saveTableTheme, type TableTheme } from "../../config/tableTheme";
 import styles from "./Table.module.css";
 

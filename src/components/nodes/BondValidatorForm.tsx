@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { parseUsdcToMicro } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import styles from "./BondValidatorForm.module.css";
 
 export interface BondPayload {

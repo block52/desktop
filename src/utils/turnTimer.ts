@@ -1,9 +1,5 @@
 import type { ActionDTO } from "@block52/poker-vm-sdk";
-
-/** Server action timestamps arrive as Unix seconds (10 digits) or milliseconds (13 digits). */
-export function normalizeTimestamp(timestamp: number): number {
-    return timestamp < 1e12 ? timestamp * 1000 : timestamp;
-}
+import { normalizeTimestamp } from "@block52/poker-ui-core/utils/timerUtils";
 
 /** Newest action's timestamp in ms; `fallbackMs` when the hand has no actions yet. */
 export function latestActionTimestampMs(previousActions: readonly ActionDTO[], fallbackMs: number): number {

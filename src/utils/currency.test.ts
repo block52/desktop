@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { convertAmountToBigInt, parseUsdcToMicro } from "./currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
+import { convertAmountToBigInt } from "@block52/poker-ui-core/utils/numberUtils";
 
 describe("convertAmountToBigInt", () => {
     it("converts a decimal USDC amount to micro-units", () => {

@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useMemo } from "react";
 import { COSMOS_CONSTANTS } from "@block52/poker-vm-sdk";
 import { isValidBech32Address } from "../../utils/bech32";
-import { parseUsdcToMicro } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import styles from "./SendModal.module.css";
 
 interface SendModalProps {

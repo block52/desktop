@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ActionDTO } from "@block52/poker-vm-sdk";
-import { latestActionTimestampMs, normalizeTimestamp, secondsRemaining, turnId } from "./turnTimer";
+import { normalizeTimestamp } from "@block52/poker-ui-core/utils/timerUtils";
+import { latestActionTimestampMs, secondsRemaining, turnId } from "./turnTimer";
 
 const action = (timestamp: number) => ({ timestamp }) as ActionDTO;
 
