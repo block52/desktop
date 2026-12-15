@@ -20,7 +20,7 @@ function install(available: boolean) {
         hands: [{ game_id: "0x522af6-t1", hand_number: 29, block_height: 900, deck_seed: "s", created_at: "2026-11-18T10:45:05Z" }],
         total: 108,
     }));
-    window.electronAPI = { openExternal: vi.fn(), wallet: {} as never, indexer: { isSearchAvailable: async () => available, searchHands } };
+    window.electronAPI = { openExternal: vi.fn(), wallet: {} as never, indexer: { isSearchAvailable: async () => available, searchHands, read: async () => ({ available: false as const }) } };
     return searchHands;
 }
 

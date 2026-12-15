@@ -1,3 +1,5 @@
+import type { IndexerRead, IndexerReadData } from "../indexer/indexerReads";
+
 /**
  * Block52 indexer REST API — the same service the web explorer's
  * /explorer/distribution page reads. Types mirror its JSON responses.
@@ -170,6 +172,29 @@ async function getPaged<T>(path: string, signal?: AbortSignal): Promise<Paged<T>
     return { data: page.data === null ? [] : page.data, pagination: page.pagination };
 }
 
+/**
+ * Reads through the indexer's GraphQL API when this build can (the desktop app, with an API key), and through REST
+ * otherwise. The key and the queries stay in the main process (src/indexer/indexerReads.ts); a read that fails
+ * there is retried on REST, so an expired key or a rate limit never blanks a page.
+ */
+async function read<N extends IndexerRead["name"]>(
+    request: Extract<IndexerRead, { name: N }>,
+    rest: () => Promise<IndexerReadData[N]>,
+    signal?: AbortSignal,
+): Promise<IndexerReadData[N]> {
+    const bridge = typeof window === "undefined" ? undefined : window.electronAPI?.indexer;
+    if (bridge === undefined) return rest();
+    try {
+        const result = await bridge.read(request);
+        signal?.throwIfAborted();
+        if (result.available) return result.data as IndexerReadData[N];
+    } catch (err) {
+        signal?.throwIfAborted();
+        console.error(`Indexer GraphQL read "${request.name}" failed; using REST.`, err);
+    }
+    return rest();
+}
+
 export const indexerApi = {
     getCardStats: (signal?: AbortSignal) => getJson<CardStats[]>("/api/v1/stats/cards", signal),
     getSummary: (signal?: AbortSignal) => getJson<StatsSummary>("/api/v1/stats/summary", signal),
@@ -183,20 +208,41 @@ export const indexerApi = {
             offset: String(params.offset)
         });
         if (params.search !== "") query.set("search", params.search);
-        return getPaged<PlayerListItem>(`/api/v1/players?${query.toString()}`, signal);
+        return read({ name: "players", ...params }, () => getPaged<PlayerListItem>(`/api/v1/players?${query.toString()}`, signal), signal);
     },
     getHandsForGame: (gameId: string, limit: number, offset: number, signal?: AbortSignal) =>
-        getPaged<IndexedHand>(`/api/v1/hands?game_id=${encodeURIComponent(gameId)}&limit=${limit}&offset=${offset}`, signal),
+        read(
+            { name: "hands", gameId, limit, offset },
+            () => getPaged<IndexedHand>(`/api/v1/hands?game_id=${encodeURIComponent(gameId)}&limit=${limit}&offset=${offset}`, signal),
+            signal,
+        ),
     getRecentHands: (limit: number, offset: number, signal?: AbortSignal) =>
-        getPaged<IndexedHand>(`/api/v1/hands?limit=${limit}&offset=${offset}`, signal),
+        read({ name: "hands", gameId: null, limit, offset }, () => getPaged<IndexedHand>(`/api/v1/hands?limit=${limit}&offset=${offset}`, signal), signal),
     getHand: (gameId: string, handNumber: number, signal?: AbortSignal) =>
-        getJson<IndexedHand>(`/api/v1/hands/${encodeURIComponent(gameId)}/${handNumber}`, signal),
+        read(
+            { name: "hand", gameId, handNumber },
+            () => getJson<IndexedHand>(`/api/v1/hands/${encodeURIComponent(gameId)}/${handNumber}`, signal),
+            signal,
+        ).then(found => {
+            // REST answers 404 for a hand the indexer does not have; say the same thing here.
+            if (found === null) throw new Error(`Indexer has no hand ${handNumber} at ${gameId}`);
+            return found;
+        }),
+    // Computed by the indexer from several tables (distinct counts, tournament entries); GraphQL cannot express it.
     getPlayerProfile: (address: string, signal?: AbortSignal) =>
         getJson<PlayerProfile>(`/api/v1/players/${encodeURIComponent(address)}/stats`, signal),
     getPlayerSessions: (address: string, limit: number, offset: number, signal?: AbortSignal) =>
-        getPaged<PlayerSession>(`/api/v1/players/${encodeURIComponent(address)}/sessions?limit=${limit}&offset=${offset}`, signal),
+        read(
+            { name: "playerSessions", address, limit, offset },
+            () => getPaged<PlayerSession>(`/api/v1/players/${encodeURIComponent(address)}/sessions?limit=${limit}&offset=${offset}`, signal),
+            signal,
+        ),
     getPlayerHands: (address: string, limit: number, offset: number, signal?: AbortSignal) =>
-        getPaged<PlayerHand>(`/api/v1/players/${encodeURIComponent(address)}/hands?limit=${limit}&offset=${offset}`, signal),
+        read(
+            { name: "playerHands", address, limit, offset },
+            () => getPaged<PlayerHand>(`/api/v1/players/${encodeURIComponent(address)}/hands?limit=${limit}&offset=${offset}`, signal),
+            signal,
+        ),
 };
 
 // ── Presentation helpers ──

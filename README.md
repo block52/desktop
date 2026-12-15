@@ -49,7 +49,7 @@ noted. **They are baked into the shipped bundle, so never put a secret you are n
 |---|---|
 | `VITE_PROJECT_ID` | WalletConnect / Reown project id, needed for the Web3 wallet button |
 | `VITE_INDEXER_URL` | Block52 indexer (defaults to `https://indexer.block52.xyz`) |
-| `VITE_INDEXER_API_KEY` | Indexer GraphQL key for Hand history search; set from the `INDEXER_API_KEY` repo secret in release builds. Empty means no search. Treat it as readable by anyone with the app (read-only, rate-limited) |
+| `VITE_INDEXER_API_KEY` | Indexer GraphQL key, set from the `INDEXER_API_KEY` secret of the `release` environment in release builds. With it, Hand history search works and the hand, player-directory, session and player-hand reads go through GraphQL (`src/indexer/indexerReads.ts`); the fairness figures and the player profile totals stay on REST, which computes them. Empty means no search, and every read uses REST. Treat it as readable by anyone with the app (read-only, rate-limited) |
 | `VITE_SNG_SCHEDULE_URL` | Weekly Sit & Go schedule JSON |
 | `VITE_TREASURY_WALLET_ADDRESS` | Treasury wallet address |
 | `VITE_PROFILE_NFT_INDEXER_URL` | NFT listing for the avatar picker: URL template with `{owner}` / `{chainId}` |
