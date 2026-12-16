@@ -53,7 +53,7 @@ import { postBigBlind } from "../../hooks/playerActions/postBigBlind";
 import { dealCardsWithEntropy } from "../../hooks/playerActions/dealCards";
 import { isTournamentFinished, tournamentSurvivor } from "../../utils/tournamentState";
 import { getPlayerActionDisplay } from "../../utils/playerActionDisplay";
-import { streetCommitment } from "../../utils/raiseDisplay";
+import { getRaiseToAmount } from "@block52/poker-ui-core/utils/raiseUtils";
 import { sitOut } from "../../hooks/playerActions/sitOut";
 import { useAutoSitOutNextBB } from "../../hooks/playerActions/useAutoSitOutNextBB";
 import { describeHandStrength } from "../../utils/handStrength";
@@ -816,7 +816,7 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
                     preCheckQueued={preCheckQueued}
                     onPreCheckChange={setPreCheckQueued}
                     microPerUnit={isTournamentBlinds ? 1 : 1_000_000}
-                    streetCommitted={streetCommitment(gameState.previousActions, gameState.round, walletAddress ?? "")}
+                    raiseToOffset={getRaiseToAmount(0, gameState.previousActions, gameState.round, walletAddress ?? "", isTournamentBlinds)}
                     currencySymbol={isTournamentBlinds ? "" : "$"}
                     onBet={() => runAction("Bet", () => betHand(tableId, toRaw(wagerDisplay), currentNetwork))}
                     onCall={() => runAction("Call", () => callHand(tableId, callRaw, currentNetwork))}

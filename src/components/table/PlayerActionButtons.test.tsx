@@ -92,18 +92,18 @@ describe("PlayerActionButtons", () => {
 
     it("adds the street commitment to the Raise to label but not to the wager", () => {
         // BB has $0.20 in; engine min raise delta is $0.40 → true raise-to is $0.60 (desktop#157).
-        render(<PlayerActionButtons {...BASE_PROPS} legalActions={[CALL, RAISE, FOLD] as never} streetCommitted={200000} />);
+        render(<PlayerActionButtons {...BASE_PROPS} legalActions={[CALL, RAISE, FOLD] as never} raiseToOffset={0.2} />);
         expect(screen.getByRole("button", { name: "Raise to $0.60" })).toBeTruthy();
     });
 
     it("adds the street commitment to the all-in raise label", () => {
         // Max delta $5.00 + $0.20 already in → all-in total $5.20.
-        render(<PlayerActionButtons {...BASE_PROPS} legalActions={[CALL, RAISE, FOLD] as never} streetCommitted={200000} wagerAmount="5.00" />);
+        render(<PlayerActionButtons {...BASE_PROPS} legalActions={[CALL, RAISE, FOLD] as never} raiseToOffset={0.2} wagerAmount="5.00" />);
         expect(screen.getByRole("button", { name: "All-in $5.20" })).toBeTruthy();
     });
 
     it("never offsets a bet label — there is no prior commitment to a bet", () => {
-        render(<PlayerActionButtons {...BASE_PROPS} streetCommitted={200000} />);
+        render(<PlayerActionButtons {...BASE_PROPS} raiseToOffset={0.2} />);
         expect(screen.getByRole("button", { name: "Bet $0.40" })).toBeTruthy();
     });
 

@@ -41,13 +41,13 @@ export interface PlayerActionButtonsProps {
     /** Raw units per displayed unit: 1_000_000 for cash (micro-USDC), 1 for tournament chips. */
     microPerUnit?: number;
     /**
-     * Chips the player has already committed this street, in raw units
-     * (utils/raiseDisplay). The engine's raise min/max — and so the wager the
-     * slider holds and the chain is sent — are deltas on top of this; the
-     * "Raise to" / all-in labels add it back so they state the true total
-     * (desktop#157).
+     * What the player has already committed this street, in display units
+     * (getRaiseToAmount(0, …) from @block52/poker-ui-core/utils/raiseUtils).
+     * The engine's raise min/max — and so the wager the slider holds and the
+     * chain is sent — are deltas on top of this; the "Raise to" / all-in
+     * labels add it back so they state the true total (desktop#157).
      */
-    streetCommitted?: number;
+    raiseToOffset?: number;
     /** Prefix for amounts: "$" for cash, "" for tournament chips. */
     currencySymbol?: string;
     onBet: () => void;
@@ -116,7 +116,7 @@ export const PlayerActionButtons: React.FC<PlayerActionButtonsProps> = ({
     preCheckQueued = false,
     onPreCheckChange,
     microPerUnit = 1_000_000,
-    streetCommitted = 0,
+    raiseToOffset = 0,
     currencySymbol = "$",
     onBet,
     onCall,
@@ -144,14 +144,14 @@ export const PlayerActionButtons: React.FC<PlayerActionButtonsProps> = ({
     // Engine raise bounds are deltas on top of what the player already put in
     // this street; the labels state totals, so add that commitment back
     // (desktop#157). Bets carry no prior commitment and get no offset.
-    const raiseToOffset = primary?.type === "raise" ? streetCommitted / microPerUnit : 0;
+    const labelOffset = primary?.type === "raise" ? raiseToOffset : 0;
 
     const primaryLabel =
         primary === null
             ? "Bet"
             : wager > 0 && primaryMax > 0 && wager >= primaryMax
-              ? `All-in ${currencySymbol}${(primaryMax + raiseToOffset).toFixed(decimals)}`
-              : `${primary.type === "bet" ? "Bet" : "Raise to"} ${currencySymbol}${((wager > 0 ? wager : primaryMin) + raiseToOffset).toFixed(decimals)}`;
+              ? `All-in ${currencySymbol}${(primaryMax + labelOffset).toFixed(decimals)}`
+              : `${primary.type === "bet" ? "Bet" : "Raise to"} ${currencySymbol}${((wager > 0 ? wager : primaryMin) + labelOffset).toFixed(decimals)}`;
 
     const sliderStep = primaryMin > 0 ? primaryMin : 0.01;
     const stepWager = (direction: 1 | -1): string => {
