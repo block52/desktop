@@ -174,9 +174,10 @@
     viem "^2.31.7"
     zustand "5.0.3"
 
-"@block52/poker-ui-core@https://github.com/block52/ui/releases/download/core-v0.1.0/block52-poker-ui-core-0.1.0.tgz":
+"@block52/poker-ui-core@0.1.0":
   version "0.1.0"
-  resolved "https://github.com/block52/ui/releases/download/core-v0.1.0/block52-poker-ui-core-0.1.0.tgz#89fa16b114aab2a56c3dc76ea0596d777ae16052"
+  resolved "https://registry.yarnpkg.com/@block52/poker-ui-core/-/poker-ui-core-0.1.0.tgz#89fa16b114aab2a56c3dc76ea0596d777ae16052"
+  integrity sha512-NXtJWjy4FGhfimYBGDBR+xL/W7XCZ2uuB6qokpdJqGgzl+pHUxBOmLv2hXX6Omwodw7iX5gzCHJgrmuqp5GWGw==
   dependencies:
     bech32 "^2.0.0"
     bigunit "^1.2.5"
