@@ -371,44 +371,44 @@
   resolved "https://registry.yarnpkg.com/@cosmjs/utils/-/utils-0.32.4.tgz#a9a717c9fd7b1984d9cefdd0ef6c6f254060c671"
   integrity sha512-D1Yc+Zy8oL/hkUkFUL/bwxvuDBzRGpc4cF7/SkdhxX4iHpSLgdOuTt1mhCh9+kl6NQREy9t7SYZ6xeW5gFe60w==
 
-"@electron-forge/cli@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/cli/-/cli-8.0.1.tgz#f9555890343b641f8f79d03b95e3d392671c8381"
-  integrity sha512-zbkmgt7vtL8OBY7YDwVizhCfAHJLpmQtA35iOKGWPpLWRZbGADVyIUZz3QZrbc2V81/BkrBerURIBXdd/fnyhQ==
+"@electron-forge/cli@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/cli/-/cli-8.1.1.tgz#6ccd5b28fb29436f17aec720c5194f61590fba43"
+  integrity sha512-IG74R9oQo7UYJUo7ie37k+ghv7dDYQGTIgsTFhyI8QaRA+afe2uatyivnET7+QDbUzvAFjVQZkH/luelxJQwcA==
   dependencies:
-    "@electron-forge/core" "8.0.1"
-    "@electron-forge/core-utils" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/core" "8.1.1"
+    "@electron-forge/core-utils" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
     "@electron/get" "^5.1.0"
     commander "^11.1.0"
     debug "^4.3.1"
     listr2 "^11.1.0"
     semver "^7.2.1"
 
-"@electron-forge/core-utils@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/core-utils/-/core-utils-8.0.1.tgz#43149f8b00cc64e8cf8c502319f4ff4e0164dfc6"
-  integrity sha512-lSPxwPt4Yum64NFzCLmE3E4TKtYWp63y5NguMYmm3VDOxIiGfw7kbcBcEvzHly3avbZDACeZfvpjF8SuKoUcMQ==
+"@electron-forge/core-utils@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/core-utils/-/core-utils-8.1.1.tgz#7720cbed5e1a052e5250dbb39d14c9f686b62d14"
+  integrity sha512-JM+lIrEtiihtUfG5tLYOsxdBGmIublyhDYFibMHGzRMVtNuUZTt29hqO+rWtmpddIbRPjlhFF77zYuxvwYhQ9g==
   dependencies:
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/shared-types" "8.1.1"
     "@electron/rebuild" "^4.2.0"
     "@malept/cross-spawn-promise" "^2.0.0"
     debug "^4.3.1"
     graceful-fs "^4.2.11"
     semver "^7.2.1"
 
-"@electron-forge/core@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/core/-/core-8.0.1.tgz#ce5348506560f28eb638d2054f7e5a310eaf8024"
-  integrity sha512-8K46Qf6bd+VCUv5XZlKT/ippvSzHWRgEDTGc9SNXbf92N1mZ1kNk/qHscImOxpNR06KTXSNVzV4dJtUCbv4bRQ==
+"@electron-forge/core@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/core/-/core-8.1.1.tgz#93f8ed9ce843d709e858add07f211c01619c91fb"
+  integrity sha512-wq94/a34T0IKCEKa7m7OhXEppSOMjYvcVUjaMOe6a2plMCW9A3x9awJ1GZRGJ7YytQi1VEEJ1mVwfrRT1kRbJg==
   dependencies:
-    "@electron-forge/core-utils" "8.0.1"
-    "@electron-forge/maker-base" "8.0.1"
-    "@electron-forge/multi-logger" "8.0.1"
-    "@electron-forge/plugin-base" "8.0.1"
-    "@electron-forge/publisher-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
-    "@electron-forge/tracer" "8.0.1"
+    "@electron-forge/core-utils" "8.1.1"
+    "@electron-forge/maker-base" "8.1.1"
+    "@electron-forge/multi-logger" "8.1.1"
+    "@electron-forge/plugin-base" "8.1.1"
+    "@electron-forge/publisher-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
+    "@electron-forge/tracer" "8.1.1"
     "@electron/get" "^5.1.0"
     "@electron/packager" "^20.3.0"
     debug "^4.3.1"
@@ -417,69 +417,69 @@
     listr2 "^11.1.0"
     semver "^7.2.1"
 
-"@electron-forge/maker-base@8.0.1", "@electron-forge/maker-base@^6.0.0 || ^7.0.0 || ^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/maker-base/-/maker-base-8.0.1.tgz#90f820e26462de3873ff526fe47423bc3f299ee5"
-  integrity sha512-DNuGxgICA8RisFlq1zfu1jUAPGsB/8DDM0pJd/iWlpMYtgDvJS4jc/QZVfnMDQopWIVlFaiYwsLzPApqkA9j1g==
+"@electron-forge/maker-base@8.1.1", "@electron-forge/maker-base@^6.0.0 || ^7.0.0 || ^8.0.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/maker-base/-/maker-base-8.1.1.tgz#719b06fddce35a7b802647a75d4c704e6f38b12d"
+  integrity sha512-ZrHtg+KHq7PxZgEkB32vO4yATN2QogOYS8Ii3SrRAmW97b+WNoOWCJINF7FrmF+64F4W2HDYrjg7ezEzcGyC8g==
   dependencies:
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/shared-types" "8.1.1"
     which "^6.0.0"
 
-"@electron-forge/maker-deb@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/maker-deb/-/maker-deb-8.0.1.tgz#05ac797a2ad0add56b8c5cbe1de99f897d4cf269"
-  integrity sha512-KuHftOJKbP4Xoq51pxDrBRCpbcO99hA38KrYyr0Kpd3my+eZeg7fmo8D43TmWzQov8enXBgZi5vtLYt91KuqMQ==
+"@electron-forge/maker-deb@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/maker-deb/-/maker-deb-8.1.1.tgz#03ef1d454301f322cc4483d3bb327a7ae9f9b45a"
+  integrity sha512-V4rBCcnUjgve7QB3ly7MRxuIgpJeAFeqPGQeXztHlxwSpuVSjC7UgknfGusOAwEjmWwzPYMy8zEj/rHEs5+5Qg==
   dependencies:
-    "@electron-forge/maker-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/maker-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
   optionalDependencies:
     electron-installer-debian "^4.0.0"
 
-"@electron-forge/maker-dmg@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/maker-dmg/-/maker-dmg-8.0.1.tgz#edfd84b9cd4c662349eb7193da7efb35413973e5"
-  integrity sha512-/FtNihspOpY+SKzyUClCsSgc+W4BJdHttA+eZh7mMs6DFNjJzO8xgJwOjLuHi1oVahrpRsw8UVRejs1wrk7YBw==
+"@electron-forge/maker-dmg@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/maker-dmg/-/maker-dmg-8.1.1.tgz#80ac32fff907d5f87243a02b51b6fa0539e484fd"
+  integrity sha512-hURMzR5gQR30xUKvU/yvMx8t/OFTfjY1vzlyaRph5mGAJfPf3ntiSqcnUXUGOpilFDiBh3CtkDi77M8svHxDfw==
   dependencies:
-    "@electron-forge/maker-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/maker-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
   optionalDependencies:
     electron-installer-dmg "^5.0.1"
 
-"@electron-forge/maker-rpm@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/maker-rpm/-/maker-rpm-8.0.1.tgz#14e421004bcb6cb053e285f86e4614657a946d22"
-  integrity sha512-FAOUQeE3nzHfE0tE7vs2sWBDN1mspkpzoFQSJWk1qB3Qv9HF3iREYjzpV+AuGWe/zy0y5IK6mIx4GADdIlBaEg==
+"@electron-forge/maker-rpm@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/maker-rpm/-/maker-rpm-8.1.1.tgz#7c1684b93a1beac77c1df792c1d8cfb16936f14e"
+  integrity sha512-PpQvUkt9yIdgZc3rZzYZ2mHBRVKStferGOgWu2TYOOoupheDpwLdzIX9+VivRB5hnRe0u17PEmd56ePtKq7vHA==
   dependencies:
-    "@electron-forge/maker-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/maker-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
   optionalDependencies:
     electron-installer-redhat "^4.0.0"
 
-"@electron-forge/maker-squirrel@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/maker-squirrel/-/maker-squirrel-8.0.1.tgz#674c3c879746ca41ee18fd461c93ad8bc32a7634"
-  integrity sha512-V6QrJvvmX2xbITXP1+/bXYe2hkMM7BYnQ8vzVHDOca2P6pn68MZsCSewqm8wiBIBSEeYuRhrztvV8aMlJ5n5Mg==
+"@electron-forge/maker-squirrel@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/maker-squirrel/-/maker-squirrel-8.1.1.tgz#edb6e70ecee3260f933871618249f94fc2014b73"
+  integrity sha512-iJ0JUoo5MKm6ixZoPLPInSBTJIMKKW1ww4Rptz1IVU6DcL12jIKpNfdbzJI1uBoqJOaxqOjVuJmYM8CwcRMBwQ==
   dependencies:
-    "@electron-forge/core-utils" "8.0.1"
-    "@electron-forge/maker-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/core-utils" "8.1.1"
+    "@electron-forge/maker-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
   optionalDependencies:
     electron-winstaller "^5.3.0"
 
-"@electron-forge/maker-zip@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/maker-zip/-/maker-zip-8.0.1.tgz#5c99036b17abec37c57b6a72fccf5831c001a669"
-  integrity sha512-EyMyAMFRZTPKbe6K1HEAgnpAMC7OvR8tQ2iG/5Vd++iG2AVdFJ9usChfW72n172jk9CTfFc7L88IF8lXMYYvIQ==
+"@electron-forge/maker-zip@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/maker-zip/-/maker-zip-8.1.1.tgz#256acbbf45b4c6304bd28f6df18dbf9599869f02"
+  integrity sha512-/j1NfZSXObkH69uziyHq/nyM3IF0aPS5ltTmZCYr7Dar2yek1XFrVwetWuINvtO7rpqOcJ3f/MvmKUHY4gaR7w==
   dependencies:
-    "@electron-forge/core-utils" "8.0.1"
-    "@electron-forge/maker-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/core-utils" "8.1.1"
+    "@electron-forge/maker-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
     cross-zip "^4.0.0"
 
-"@electron-forge/multi-logger@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/multi-logger/-/multi-logger-8.0.1.tgz#a01ab5c93d8c24b7f3489af8d5b8f13badcfaac3"
-  integrity sha512-cgYcETMtlkcYiMC8YcaaW8jFDmVZ6mbNBL0Yi0ekjoOjcBecJS/uy7+9GvM9DWq3Ie5YCfe4+AWuVR3HF56/sQ==
+"@electron-forge/multi-logger@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/multi-logger/-/multi-logger-8.1.1.tgz#68843229c6ec9bcebce0f8685446e54af0b18adf"
+  integrity sha512-KYIOc1ttXBKVuK0xDk4dkFOseGs/VFyXvocBtxYhiXrDTMWlSgsmIR7+zcLNczp5GTqKNu/AJqgxC3lTYHUk7A==
   dependencies:
     debug "^4.3.1"
     ink "^7.1.1"
@@ -487,61 +487,62 @@
     string-width "^8.2.0"
     wrap-ansi "^10.0.0"
 
-"@electron-forge/plugin-auto-unpack-natives@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-auto-unpack-natives/-/plugin-auto-unpack-natives-8.0.1.tgz#943c089ca124d4b5d01eefed4b20444e9575457b"
-  integrity sha512-ZdODnSqdwkkk8anu/lMDxuIJwCvKA+OaRuOesFbCTdgdRObMv1NsYZ4BpfTZLIGzs4kaG2hb/fnK3p1xYVbETg==
+"@electron-forge/plugin-auto-unpack-natives@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-auto-unpack-natives/-/plugin-auto-unpack-natives-8.1.1.tgz#9bca34e9fe67c25ba4d43bf3afee096eda3937de"
+  integrity sha512-DPWRlTXoo82r7omnj89oLh5HBAEAmv7FAQfFhGU+Fn+nqdU5IhTZensoNQYfd4UX3XtmX9aeE8RElPek0VsErQ==
   dependencies:
-    "@electron-forge/plugin-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/plugin-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
 
-"@electron-forge/plugin-base@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-base/-/plugin-base-8.0.1.tgz#0226665d8b4d3b23477a703c91b530bf5c866ff5"
-  integrity sha512-lN0ZQyRmMNC/m/XV+Pc7mb/YnLlmSGzWb46McZrk5/vwDyS6t4ZqyA9LDpKs21chjEoQS7q7PLNDRuyh4Lb6KQ==
+"@electron-forge/plugin-base@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-base/-/plugin-base-8.1.1.tgz#1446645ee54bb4b06f435b2c5bbf63a698e74570"
+  integrity sha512-Nap42DzI4XrlcJY+W84yxi1Gp0/nn3Rh6iDn2nvejnn3/KVMLixxDCOcDaoOoV+Lm6ZwPB6mWYYnCTqgVEkTEg==
   dependencies:
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/shared-types" "8.1.1"
 
-"@electron-forge/plugin-fuses@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-fuses/-/plugin-fuses-8.0.1.tgz#4f7785970f2b304e1b626b74a16a89112d391427"
-  integrity sha512-H1mbQgRfyWkudz4nsDWVOXK15DodVYIKNXGmR+OZJhSBQTirLWlPYqG+JR3OnnDtdSklb/nsllogh2SGt151VA==
+"@electron-forge/plugin-fuses@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-fuses/-/plugin-fuses-8.1.1.tgz#fce8ced808a24cfbea7176ebb5d41cfb7f8c68b5"
+  integrity sha512-cOsNmSOJlWzmO1hXlYNKs3LQ/3/ytJ/fBSOCvPInwXNr9XOwssQbkB0idqjIxyWGuxyT/xTkX9X+orcj0T+9rw==
   dependencies:
-    "@electron-forge/plugin-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/plugin-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
 
-"@electron-forge/plugin-vite@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-vite/-/plugin-vite-8.0.1.tgz#b82302b67cea56e489d6c687c61e97642fdac22e"
-  integrity sha512-6A8bV6vZnCxttIrc6vbg8aUWX0nYEsJBqqQ0WuvKziv2suG+CI0MzTMwFoZB9ofdRjrhxyHJ71+9wUndmZDpYQ==
+"@electron-forge/plugin-vite@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/plugin-vite/-/plugin-vite-8.1.1.tgz#3f396c1a52c4c8654369d93e14072ae07f4a8043"
+  integrity sha512-m7CEi1+1DyK80cK5vKH36C3kK/SLu5DIXrqvV1U6JLCt8IfNXASe46IdxkAIssselv38X/XB4Xms0ytnXGHV5w==
   dependencies:
-    "@electron-forge/core-utils" "8.0.1"
-    "@electron-forge/plugin-base" "8.0.1"
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/core-utils" "8.1.1"
+    "@electron-forge/plugin-base" "8.1.1"
+    "@electron-forge/shared-types" "8.1.1"
     debug "^4.3.1"
     listr2 "^11.1.0"
 
-"@electron-forge/publisher-base@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/publisher-base/-/publisher-base-8.0.1.tgz#daadbfffcf0f131f446356373fb5e401a4c0b4b1"
-  integrity sha512-b+Rm5/RAyVRYRWzFgtsh2LDjuqYDZAUVnm/3LjvwNOmt2lM/ET0nUENdlGPsvjEf55SwRAlgRiKXxYKApeaT8Q==
+"@electron-forge/publisher-base@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/publisher-base/-/publisher-base-8.1.1.tgz#986c88cfa4ae5db45a97d99ba6ccf68ea2f7e68c"
+  integrity sha512-Cr+JCjXJ5p9K54II8YWXfbR1v+p2LxANi31yjFCLvr28+qgZDVUhS8fHG3XHb0G2JwWKMDpbcjE71LM1I0qjKg==
   dependencies:
-    "@electron-forge/shared-types" "8.0.1"
+    "@electron-forge/shared-types" "8.1.1"
 
-"@electron-forge/shared-types@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/shared-types/-/shared-types-8.0.1.tgz#8cc8caf24237074d60a12da1a2e7164b9e11fa59"
-  integrity sha512-ErJ5an0HQnJhT3YkwbuogH+9YVi8icM7j2Lg1lkVaLjGa2JzKHCspMQ8rr2dUtPl6MSxhAWo6pAvRR9+b3nbbg==
+"@electron-forge/shared-types@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/shared-types/-/shared-types-8.1.1.tgz#5d892db38097326c39de69413fb1b63b2f4a6b87"
+  integrity sha512-hvE1fERMASPZMXxKLrlcMFj+QVYqWsHkN6lPgZ1ZPv998wFIoMstzFmMVxR6NYQ1kJVoNWbdkD6Y+0pRiPEQwg==
   dependencies:
-    "@electron-forge/tracer" "8.0.1"
+    "@electron-forge/multi-logger" "8.1.1"
+    "@electron-forge/tracer" "8.1.1"
     "@electron/packager" "^20.3.0"
     "@electron/rebuild" "^4.2.0"
     listr2 "^11.1.0"
 
-"@electron-forge/tracer@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@electron-forge/tracer/-/tracer-8.0.1.tgz#336fa31e64ba06e9e0d382b128920ddfa4bfc639"
-  integrity sha512-vaUAFyD0QHlD90QdzW4hZh3oKCiTiPGmlWxvr3yBEgFFQr2iNw9t8l/dt0UrfbRMHnW9sGaoe6GzPGEpHbvImQ==
+"@electron-forge/tracer@8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@electron-forge/tracer/-/tracer-8.1.1.tgz#07442067db5e398797c4d4d805cefe640dc16638"
+  integrity sha512-uebeCms1p6XcO+fDybJv1TVZTZuxfPTQTQjc6BiMPLlfZSysU7hGJ+XZJ3GDnii11nKi9NhsPUp/ceDEE4uF+Q==
   dependencies:
     chrome-trace-event "^1.0.3"
 
