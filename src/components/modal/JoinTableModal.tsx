@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
-import { microToDecimal, parseUsdcToMicro } from "../../utils/currency";
+import { microToDecimal } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import styles from "./JoinTableModal.module.css";
 
 export interface JoinTableModalProps {

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { microToDecimal, parseUsdcToMicro } from "../../utils/currency";
+import { microToDecimal } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import styles from "./TableDialog.module.css";
 
 interface TopUpModalProps {
