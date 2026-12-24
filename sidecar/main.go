@@ -75,6 +75,9 @@ type request struct {
 	Dead       []string   `json:"dead"`
 	Iterations int        `json:"iterations"`
 	EquitySeed int64      `json:"equitySeed"`
+
+	// handStrength: the words for one player's hand so far (see handstrength.go). Uses Variant and Board too.
+	Hole []string `json:"hole"`
 }
 
 type response struct {
@@ -166,6 +169,9 @@ func handle(req request) response {
 
 	case "equity":
 		return equity(req)
+
+	case "handStrength":
+		return handStrength(req)
 
 	default:
 		return response{ID: req.ID, Error: fmt.Sprintf("unknown method %q", req.Method)}

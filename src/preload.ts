@@ -4,6 +4,7 @@ import type { UpdateInfo } from "./updates/updateCheck";
 import type { HandSearchResult } from "./indexer/handSearch";
 import type { IndexerRead, IndexerReadResult } from "./indexer/indexerReads";
 import type { GoEquityRequest, GoEquityResult } from "./utils/goEquity";
+import type { GoHandStrengthRequest } from "./utils/goHandStrength";
 
 const wallet: WalletBridge = {
     status: () => ipcRenderer.invoke("wallet:status"),
@@ -44,6 +45,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
     wallet,
     equity: {
         calculate: (request: GoEquityRequest): Promise<GoEquityResult> => ipcRenderer.invoke("equity:calculate", request),
+    },
+    handStrength: {
+        describe: (request: GoHandStrengthRequest): Promise<string> => ipcRenderer.invoke("hand-strength:describe", request),
     },
     menu: {
         onNavigate: (listener: (route: string) => void) => {
