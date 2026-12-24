@@ -6,6 +6,7 @@ import { WalletSigner } from "./signer";
 import { WalletSidecar } from "./goSidecar";
 import { goSignerOn } from "./goSignerFlag";
 import { isGoEquityRequest } from "../utils/goEquity";
+import { isGoHandStrengthRequest } from "../utils/goHandStrength";
 import { createGpgTool, fingerprintOfArmored } from "./pgp";
 import { findPgpKey } from "./pgpKeyServer";
 import { EthWallet } from "./ethWallet";
@@ -174,6 +175,12 @@ export function registerWalletIpc(): { lockWallet: () => void } {
     handle("equity:calculate", async (request: unknown) => {
         if (!isGoEquityRequest(request)) throw new Error("Invalid equity request.");
         return sidecar.equity(request);
+    });
+
+    // So is the hand-strength text: the player's own cards and the board, nothing from the wallet.
+    handle("hand-strength:describe", async (request: unknown) => {
+        if (!isGoHandStrengthRequest(request)) throw new Error("Invalid hand strength request.");
+        return sidecar.handStrength(request);
     });
 
     // Pure wallet crypto — generate, derive the address, validate and the

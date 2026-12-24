@@ -5,6 +5,7 @@ import path from "node:path";
 import { app } from "electron";
 import { sidecarBinaryName } from "./sidecarBinary";
 import type { GoEquityRequest, GoEquityResult } from "../utils/goEquity";
+import type { GoHandStrengthRequest } from "../utils/goHandStrength";
 
 /**
  * Client for the Go wallet sidecar (`sidecar/`, built to a `b52-wallet` binary).
@@ -153,6 +154,12 @@ export class WalletSidecar {
             iterations: request.iterations,
             equitySeed: request.seed,
         })) as GoEquityResult;
+    }
+
+    /** The words for one player's hand so far ("Pocket Aces", "Two Pair, Aces and Sevens"), from the Go sidecar's copy of the engine's evaluator. */
+    async handStrength(request: GoHandStrengthRequest): Promise<string> {
+        const result = (await this.call("handStrength", { hole: request.hole, board: request.board, variant: request.variant })) as { description: string };
+        return result.description;
     }
 
     stop(): void {

@@ -29,6 +29,7 @@ import { HandLog } from "../../components/table/HandLog";
 import { TableModals } from "../../components/table/TableModals";
 import { useSeatJoinNotice } from "../../hooks/useSeatJoinNotice";
 import { useAllInEquity } from "../../hooks/useAllInEquity";
+import { useHandStrength } from "../../hooks/useHandStrength";
 import { useHandSeed } from "../../hooks/useHandSeed";
 import { useHoleCardWatchdog } from "../../hooks/useHoleCardWatchdog";
 import { PlayerActionButtons } from "../../components/table/PlayerActionButtons";
@@ -53,9 +54,9 @@ import { postBigBlind } from "../../hooks/playerActions/postBigBlind";
 import { dealCardsWithEntropy } from "../../hooks/playerActions/dealCards";
 import { isTournamentFinished, tournamentSurvivor } from "../../utils/tournamentState";
 import { getPlayerActionDisplay } from "../../utils/playerActionDisplay";
+import { getRaiseToAmount } from "@block52/poker-ui-core/utils/raiseUtils";
 import { sitOut } from "../../hooks/playerActions/sitOut";
 import { useAutoSitOutNextBB } from "../../hooks/playerActions/useAutoSitOutNextBB";
-import { describeHandStrength } from "../../utils/handStrength";
 import { isCheckFreeForPlayer } from "../../utils/checkFree";
 import { loadTableTheme, nextTableTheme, saveTableTheme, type TableTheme } from "../../config/tableTheme";
 import styles from "./Table.module.css";
@@ -79,6 +80,8 @@ const ACTION_SLOT_GAP_PX = 14;
 // The bar's height with the wager row showing (your turn). Reserved from the moment you are seated, so the
 // board does not shift when the bar first appears or grows; a taller bar (narrow windows) raises it once.
 const ACTION_SLOT_DEFAULT_HEIGHT_PX = 136;
+/** The board before the table state has loaded. */
+const NO_COMMUNITY_CARDS: readonly string[] = [];
 
 const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
     const navigate = useNavigate();
@@ -361,6 +364,7 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
 
     // "Checking is free for me right now" — offered before the turn, only while seated in the hand.
     const myPlayer = gameState?.players.find(player => player.address.toLowerCase() === localAddress);
+    const handStrength = useHandStrength(myPlayer?.holeCards, gameState === undefined ? NO_COMMUNITY_CARDS : gameState.communityCards, gameVariant);
     const isCheckFree =
         gameState !== undefined &&
         myPlayer !== undefined &&
@@ -794,7 +798,7 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
                               }
                             : undefined
                     }
-                    handLabel={isFolded ? null : describeHandStrength(myPlayer?.holeCards, gameState.communityCards)}
+                    handLabel={isFolded ? null : handStrength}
                     stepActive={stepDue}
                     sitInMode={
                         seatDisplay.kind === "sit-in-bootstrap" ? "bootstrap" : seatDisplay.kind === "sit-in-options" ? "options" : "none"
@@ -815,6 +819,7 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
                     preCheckQueued={preCheckQueued}
                     onPreCheckChange={setPreCheckQueued}
                     microPerUnit={isTournamentBlinds ? 1 : 1_000_000}
+                    raiseToOffset={getRaiseToAmount(0, gameState.previousActions, gameState.round, walletAddress ?? "", isTournamentBlinds)}
                     currencySymbol={isTournamentBlinds ? "" : "$"}
                     onBet={() => runAction("Bet", () => betHand(tableId, toRaw(wagerDisplay), currentNetwork))}
                     onCall={() => runAction("Call", () => callHand(tableId, callRaw, currentNetwork))}
