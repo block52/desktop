@@ -5,6 +5,7 @@ import type { IndexerRead, IndexerReadResult } from "./indexer/indexerReads";
 import type { PlayersBridge } from "./players/types";
 import type { BinaryStatus } from "./binaries/binaryRelease";
 import type { GoEquityRequest, GoEquityResult } from "./utils/goEquity";
+import type { GoHandStrengthRequest } from "./utils/goHandStrength";
 
 declare global {
     interface Window {
@@ -16,6 +17,10 @@ declare global {
             /** Each hand's share of the pot, computed in the Go sidecar. */
             equity?: {
                 calculate: (request: GoEquityRequest) => Promise<GoEquityResult>;
+            };
+            /** The words for the player's hand so far, from the Go sidecar. */
+            handStrength?: {
+                describe: (request: GoHandStrengthRequest) => Promise<string>;
             };
             menu?: {
                 /** The window menu asked to open a screen. Returns an unsubscribe function. */
