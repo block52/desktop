@@ -6,7 +6,7 @@ import useWalletBalance from "../../hooks/wallet/useWalletBalance";
 import useAllowance from "../../hooks/wallet/useAllowance";
 import useApprove from "../../hooks/wallet/useApprove";
 import useDepositUSDC from "../../hooks/wallet/useDepositUSDC";
-import { convertAmountToBigInt } from "../../utils/currency";
+import { convertAmountToBigInt } from "@block52/poker-ui-core/utils/numberUtils";
 import { BRIDGE_ADDRESS } from "../../abis/contractABI";
 import { ETH_USDC_ADDRESS, ETH_USDT_ADDRESS } from "../../config/constants";
 import styles from "./DepositModal.module.css";

@@ -4,7 +4,8 @@ import { useCosmosWallet } from "../../hooks/useCosmosWallet";
 import { isValidTableName, sanitizeTableNameInput } from "../../utils/tableName";
 import { createGame } from "../../hooks/createGame";
 import { useNetwork } from "../../context/NetworkContext";
-import { microToDecimal, parseUsdcToMicro } from "../../utils/currency";
+import { microToDecimal } from "../../utils/currency";
+import { parseUsdcToMicro } from "@block52/poker-ui-core/constants/currency";
 import { CREATION_FEE_BIG_BLINDS, computeTableCreationFeeMicro } from "../../utils/tableCreationFee";
 import {
     BLIND_LEVELS,

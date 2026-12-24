@@ -26,6 +26,7 @@ import type { TexasHoldemStateDTO, ActionDTO, PlayerDTO } from "@block52/poker-v
 import { TexasHoldemRound } from "@block52/poker-vm-sdk";
 import type { GameEvent } from "./types";
 import { hasElements, isEmpty } from "@block52/ui-sdk";
+import { isMaskedHand, isRevealedHand } from "@block52/poker-ui-core/bus/deriveEvents";
 
 /**
  * Thrown by {@link deriveEvents} when a same-hand snapshot's action indices
@@ -73,18 +74,6 @@ function maxActionIndex(actions: readonly ActionDTO[] | undefined): number | nul
         }
     }
     return max;
-}
-
-function isMaskedCard(card: string): boolean {
-    return card === "X" || card === "??";
-}
-
-export function isMaskedHand(cards: string[] | undefined): boolean {
-    return hasElements(cards) && cards.every(isMaskedCard);
-}
-
-export function isRevealedHand(cards: string[] | undefined): boolean {
-    return hasElements(cards) && cards.every(card => !isMaskedCard(card));
 }
 
 function playersBySeat(players: readonly PlayerDTO[]): Map<number, PlayerDTO> {

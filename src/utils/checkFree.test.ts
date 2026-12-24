@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ActionDTO, PlayerDTO } from "@block52/poker-vm-sdk";
-import { isCheckFreeForPlayer } from "./checkFree";
+import { isCheckFreeForPlayer } from "@block52/poker-ui-core/utils/chipUtils";
 
 const act = (playerId: string, action: string, amount: string, round: string) => ({ playerId, action, amount, round }) as ActionDTO;
 const players = [{ address: "sb" }, { address: "bb" }] as PlayerDTO[];
