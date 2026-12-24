@@ -183,10 +183,10 @@
     bigunit "^1.2.5"
     ethers "^6.15.0"
 
-"@block52/poker-vm-sdk@1.28.0":
-  version "1.28.0"
-  resolved "https://registry.yarnpkg.com/@block52/poker-vm-sdk/-/poker-vm-sdk-1.28.0.tgz#02a54e4a3de3dee19adf504b2112a357e5895950"
-  integrity sha512-imNWEnJANNbMfYjgDthi2NWM7kLJuDXZr0fXwCb2ePD79Pu7gRAjQCxPW0cuy7WViDzakO3TRep/KtCTcmvoAQ==
+"@block52/poker-vm-sdk@1.29.0":
+  version "1.29.0"
+  resolved "https://registry.yarnpkg.com/@block52/poker-vm-sdk/-/poker-vm-sdk-1.29.0.tgz#e692404d1f09f424d979082211c07c0274a4d34c"
+  integrity sha512-cdH5ye/U5x8ppIl9UKVV/jprU6Cx42VMDpdgM0GKPbWePgmebvWpuK93habpUWP/esp/0tUcHZgEOicsYFENoA==
   dependencies:
     "@bufbuild/protobuf" "^2.10.0"
     "@cosmjs/amino" "^0.32.4"
@@ -201,9 +201,10 @@
     long "^5.3.2"
     tslib "^2.6.0"
 
-"@block52/ui-sdk@https://github.com/block52/ui-sdk/releases/download/v0.2.0/block52-ui-sdk-0.2.0.tgz":
-  version "0.2.0"
-  resolved "https://github.com/block52/ui-sdk/releases/download/v0.2.0/block52-ui-sdk-0.2.0.tgz#6639cde4be3e4e134fa7808e2c61efafae334690"
+"@block52/ui-sdk@0.3.0":
+  version "0.3.0"
+  resolved "https://registry.yarnpkg.com/@block52/ui-sdk/-/ui-sdk-0.3.0.tgz#8ba3c380a7322c5b47eaf16c8d9bacfa76eddaac"
+  integrity sha512-GilGfYUFRXzeNGnGMgu7n/HUzjUQ79eB0Lp32wjBc3BVmeb9m1S8ud4kdmLifCImcgdIN0EsfvWc75wqfnyLFg==
 
 "@bufbuild/protobuf@^2.10.0":
   version "2.12.0"
@@ -2355,15 +2356,14 @@ axios-retry@^4.5.0:
   dependencies:
     is-retry-allowed "^2.2.0"
 
-axios@1.13.6, axios@^1.12.2, axios@^1.20.0, axios@^1.6.0:
-  version "1.20.0"
-  resolved "https://registry.yarnpkg.com/axios/-/axios-1.20.0.tgz#515513445aa60e71d04b6521ca6210829ccb4786"
-  integrity sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==
+axios@1.13.6, axios@^1.12.2, axios@^1.22.0, axios@^1.6.0:
+  version "1.23.0"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-1.23.0.tgz#7050cdbeb0e85d68621cb315f5a7eda988df9c0b"
+  integrity sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==
   dependencies:
-    follow-redirects "^1.16.0"
+    follow-redirects "^1.16.2"
     form-data "^4.0.6"
     https-proxy-agent "^5.0.1"
-    proxy-from-env "^2.1.0"
 
 balanced-match@^1.0.0:
   version "1.0.2"
@@ -3056,15 +3056,10 @@ es-set-tostringtag@^2.1.0:
     has-tostringtag "^1.0.2"
     hasown "^2.0.2"
 
-es-toolkit@1.44.0:
-  version "1.44.0"
-  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.44.0.tgz#b363b436b6115c3cc9cc21954c1e08ecdaa51c8c"
-  integrity sha512-6penXeZalaV88MM3cGkFZZfOoLGWshWWfdy0tWw/RlVVyhvMaWSBTOvXNeiW3e5FwdS5ePW0LGEu17zT139ktg==
-
-es-toolkit@^1.45.1:
-  version "1.53.2"
-  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.53.2.tgz#334b8210b2e63eb19d18aea9830b71b079e11265"
-  integrity sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==
+es-toolkit@1.44.0, es-toolkit@^1.45.1, es-toolkit@^1.53.1:
+  version "1.54.0"
+  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.54.0.tgz#3fb54618ee821544711d431a62907b990cb917bd"
+  integrity sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==
 
 escalade@^3.1.1, escalade@^3.2.0:
   version "3.2.0"
@@ -3322,7 +3317,7 @@ fmix@^0.1.0:
   dependencies:
     imul "^1.0.0"
 
-follow-redirects@^1.16.0, follow-redirects@^1.16.2:
+follow-redirects@^1.16.2:
   version "1.16.3"
   resolved "https://registry.yarnpkg.com/follow-redirects/-/follow-redirects-1.16.3.tgz#62b60932427f616327014a5e401e8fc5e9027e9b"
   integrity sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==
@@ -4724,11 +4719,6 @@ proxy-compare@^3.0.1:
   version "3.0.1"
   resolved "https://registry.yarnpkg.com/proxy-compare/-/proxy-compare-3.0.1.tgz#3262cff3a25a6dedeaa299f6cf2369d6f7588a94"
   integrity sha512-V9plBAt3qjMlS1+nC8771KNf6oJ12gExvaxnNzN/9yVRLdTv/lc+oJlnSzrdYDAvBfTStPCoiaCOTmTs0adv7Q==
-
-proxy-from-env@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/proxy-from-env/-/proxy-from-env-2.1.0.tgz#a7487568adad577cfaaa7e88c49cab3ab3081aba"
-  integrity sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==
 
 pump@^3.0.0:
   version "3.0.4"
