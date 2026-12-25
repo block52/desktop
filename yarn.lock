@@ -1929,20 +1929,15 @@
   resolved "https://registry.yarnpkg.com/@vitest/spy/-/spy-5.1.2.tgz#8b072c4c9981e180d67ea19edb234cc535362384"
   integrity sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==
 
-"@wagmi/connectors@8.2.0":
-  version "8.2.0"
-  resolved "https://registry.yarnpkg.com/@wagmi/connectors/-/connectors-8.2.0.tgz#cba31bac2d519ac295c71eb1278205cb80d5aaf9"
-  integrity sha512-hPwdmePYjQqSWlw9JmzrzVgmw2PJ+NJsUQ/BuPBYbzBS8+cW5vWdqiaKLB4qTF9m+yr+zSp7u91KBgvOWz50og==
+"@wagmi/connectors@8.2.5", "@wagmi/connectors@>=5.9.9":
+  version "8.2.5"
+  resolved "https://registry.yarnpkg.com/@wagmi/connectors/-/connectors-8.2.5.tgz#6941e1b2a08eb0f11560e640e52781205996ccbc"
+  integrity sha512-r/Q0tGL3b6cCxMic1JHOUXOPV623ClWrndmTjOGQOCOW+SGvVU5EJAB9v9xpsZRtYTdldl++4WEtHytiL2KWXA==
 
-"@wagmi/connectors@>=5.9.9":
-  version "8.0.8"
-  resolved "https://registry.yarnpkg.com/@wagmi/connectors/-/connectors-8.0.8.tgz#79dcab74adcfe0924f10d29a8d2809f4f21c7a54"
-  integrity sha512-7aQ+YeMkaFrAlnFgTUHaLcEIi1a8urDTmhlBdJrL4Tbxpa/sW8AZH47/vZbYQJ1TwosnEqzbrEC4HA3F/mOKkQ==
-
-"@wagmi/core@3.6.5":
-  version "3.6.5"
-  resolved "https://registry.yarnpkg.com/@wagmi/core/-/core-3.6.5.tgz#a15edf15aec4ee70db9c75205de3b22cc71dc2e9"
-  integrity sha512-zfKvLNT1V1+/RgrrUcRvteKx+V+Iv9ZHPWseIVKFA9mX5WE0H8J6zWZGWXSQCKbz5xGSUoatNFCkNFSzqQp+AA==
+"@wagmi/core@3.6.10":
+  version "3.6.10"
+  resolved "https://registry.yarnpkg.com/@wagmi/core/-/core-3.6.10.tgz#88d3a39d215dffa8bc006d1bdb218e5fa74c2f3f"
+  integrity sha512-rjgh9Wy8CFSi5oZP9L0XuWMZF3xnvu/wClw9aqtjLWJ/B8WlA1vaFMNuDic3HxxqiiTa9/dVSC+G3ATj69+C5g==
   dependencies:
     eventemitter3 "5.0.1"
     mipd "0.0.7"
@@ -5424,13 +5419,13 @@ w3c-xmlserializer@^6.0.0:
   dependencies:
     xml-name-validator "^5.0.0"
 
-wagmi@^3.7.7:
-  version "3.7.7"
-  resolved "https://registry.yarnpkg.com/wagmi/-/wagmi-3.7.7.tgz#80d0f478dc3f153685b37d0a3b1dd4c90dace456"
-  integrity sha512-J9YTRKwOVt+L135nMiitwGALrJqpXFhLX8AZzbECWeAQ1aI9Uz8Pz0GGMqtbKe7xJtmOx838OChT7YkMs9k8OA==
+wagmi@^3.7.12:
+  version "3.7.12"
+  resolved "https://registry.yarnpkg.com/wagmi/-/wagmi-3.7.12.tgz#4b061028253f7b0a795c43ea67ee07051ae22b56"
+  integrity sha512-/YPFXsuFuw60ZzLEVCwsNfcU1FMVsl4SwG3NDk9qtuEMrY4jNI0YwjXzY8Du3ieQO/2k15qBc+10KGpoJ8FQDw==
   dependencies:
-    "@wagmi/connectors" "8.2.0"
-    "@wagmi/core" "3.6.5"
+    "@wagmi/connectors" "8.2.5"
+    "@wagmi/core" "3.6.10"
     use-sync-external-store "1.4.0"
 
 webidl-conversions@^3.0.0:
