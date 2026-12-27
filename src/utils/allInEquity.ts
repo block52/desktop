@@ -1,7 +1,7 @@
-import { Deck, PlayerStatus, PokerSolver, TexasHoldemRound, type TexasHoldemStateDTO } from "@block52/poker-vm-sdk";
-import { goEquityOn, goEquityRequest } from "./goEquity";
+import { PlayerStatus, TexasHoldemRound, type TexasHoldemStateDTO } from "@block52/poker-vm-sdk";
+import { goEquityRequest } from "./goEquity";
 
-/** Monte Carlo runs per simulation; the result is cached per hands+board so it runs once per street. */
+/** Monte Carlo runs per simulation, when the sidecar does not count every runout; the result is cached per hands+board so it runs once per street. */
 const EQUITY_ITERATIONS = 5000;
 
 const IN_HAND_STATUSES: ReadonlySet<PlayerStatus> = new Set([PlayerStatus.ACTIVE, PlayerStatus.ALL_IN, PlayerStatus.SHOWING]);
@@ -39,25 +39,16 @@ export function equityInput(state: TexasHoldemStateDTO | undefined): EquityInput
     return { hands: visible, board: state.communityCards.filter(isRealCard) };
 }
 
-/** Win percentage (0-100) for each seat in the input, via the SDK's Monte Carlo solver. */
-export function computeEquities(input: EquityInput): Map<number, number> {
-    const hands = input.hands.map(hand => hand.cards.map(code => Deck.fromString(code)));
-    const board = input.board.map(code => Deck.fromString(code));
-    const { winPercentages } = PokerSolver.calculateMultiPlayerEquity(hands, board, EQUITY_ITERATIONS);
-
-    return bySeat(input, winPercentages);
-}
-
 function bySeat(input: EquityInput, winPercentages: readonly number[]): Map<number, number> {
     const seats = new Map<number, number>();
     input.hands.forEach((hand, index) => seats.set(hand.seat, winPercentages[index]));
     return seats;
 }
 
-/** Win percentage (0-100) for each seat, computed in the Go sidecar (or, with VITE_GO_EQUITY=false, by the SDK on this thread). */
+/** Win percentage (0-100) for each seat, computed in the Go sidecar with the evaluator the chain uses. Rejects outside Electron, where there is no sidecar. */
 export async function computeEquitiesAsync(input: EquityInput): Promise<Map<number, number>> {
     const bridge = window.electronAPI?.equity;
-    if (!goEquityOn(import.meta.env.VITE_GO_EQUITY) || bridge === undefined) return computeEquities(input);
+    if (bridge === undefined) throw new Error("The equity sidecar is not available");
     const result = await bridge.calculate(goEquityRequest(input.hands.map(hand => hand.cards), input.board, EQUITY_ITERATIONS));
     if (result.winPercentages.length !== input.hands.length) throw new Error("The equity result does not match the hands");
     return bySeat(input, result.winPercentages);

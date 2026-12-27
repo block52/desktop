@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { goEquityOn, goEquityRequest, isGoEquityRequest } from "./goEquity";
+import { goEquityRequest, isGoEquityRequest } from "./goEquity";
 
 const hands = [
     ["AS", "AD"],
@@ -37,15 +37,5 @@ describe("isGoEquityRequest", () => {
         ["a seed that is not an integer", { ...good, seed: 1.5 }]
     ])("rejects %s", (_name, value) => {
         expect(isGoEquityRequest(value)).toBe(false);
-    });
-});
-
-describe("goEquityOn", () => {
-    it("is on by default and off only for an explicit false", () => {
-        expect(goEquityOn(undefined)).toBe(true);
-        expect(goEquityOn("")).toBe(true);
-        expect(goEquityOn("true")).toBe(true);
-        expect(goEquityOn("false")).toBe(false);
-        expect(goEquityOn(" FALSE ")).toBe(false);
     });
 });

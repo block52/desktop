@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { goHandStrengthOn, isCardCode, isGoHandStrengthRequest } from "./goHandStrength";
+import { isCardCode, isGoHandStrengthRequest } from "./goHandStrength";
 
 describe("isCardCode", () => {
     it.each(["AS", "10H", "TD", "2c", "kh"])("accepts %s", code => {
@@ -34,15 +34,5 @@ describe("isGoHandStrengthRequest", () => {
         ["an unknown variant", { ...good, variant: "stud" }]
     ])("rejects %s", (_name, value) => {
         expect(isGoHandStrengthRequest(value)).toBe(false);
-    });
-});
-
-describe("goHandStrengthOn", () => {
-    it("is on unless the flag says false", () => {
-        expect(goHandStrengthOn(undefined)).toBe(true);
-        expect(goHandStrengthOn("")).toBe(true);
-        expect(goHandStrengthOn("true")).toBe(true);
-        expect(goHandStrengthOn("false")).toBe(false);
-        expect(goHandStrengthOn(" FALSE ")).toBe(false);
     });
 });
