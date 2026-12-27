@@ -19,7 +19,8 @@ export interface FoundPgpKey {
 }
 
 export interface KeyServerDeps {
-    fetch: (url: string, init: { signal: AbortSignal; headers: Record<string, string> }) => Promise<{ ok: boolean; status: number; url: string; text: () => Promise<string> }>;
+    /** `redirect: "error"` makes a redirecting server fail, so the answer always comes from the https address that was asked. */
+    fetch: (url: string, init: { signal: AbortSignal; headers: Record<string, string>; redirect: "error" }) => Promise<{ ok: boolean; status: number; text: () => Promise<string> }>;
     /** The primary fingerprint of exactly one public key; throws for a private key, several keys or junk. */
     fingerprintOf: (armored: string) => Promise<string>;
 }
@@ -72,8 +73,10 @@ export async function findPgpKey(rawQuery: string, customServer: string | null, 
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
         try {
-            const response = await deps.fetch(url, { signal: controller.signal, headers: { accept: "application/pgp-keys" } });
-            if (!response.ok || !response.url.startsWith("https://")) continue;
+            // Redirects are refused, not followed and then checked: Electron's net.fetch reports an empty response.url, so
+            // the final address cannot be read back.
+            const response = await deps.fetch(url, { signal: controller.signal, headers: { accept: "application/pgp-keys" }, redirect: "error" });
+            if (!response.ok) continue;
             const body = await response.text();
             if (body.length === 0 || body.length > MAX_KEY_CHARS || !body.includes("BEGIN PGP PUBLIC KEY BLOCK")) continue;
             const armored = body.trim();
