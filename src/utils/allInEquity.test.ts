@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlayerStatus, TexasHoldemRound, type TexasHoldemStateDTO } from "@block52/poker-vm-sdk";
-import { computeEquities, computeEquitiesAsync, equityInput } from "./allInEquity";
+import { computeEquitiesAsync, equityInput } from "./allInEquity";
 
 function table(round: TexasHoldemRound, players: Array<{ seat: number; status: PlayerStatus; holeCards?: string[] }>, board: string[] = []): TexasHoldemStateDTO {
     return { round, communityCards: board, players } as unknown as TexasHoldemStateDTO;
@@ -47,20 +47,6 @@ describe("equityInput", () => {
     });
 });
 
-describe("computeEquities", () => {
-    it("gives aces the clear edge over kings and sums near 100", () => {
-        const equities = computeEquities({
-            hands: [
-                { seat: 1, cards: ["AS", "AD"] },
-                { seat: 4, cards: ["KS", "KD"] }
-            ],
-            board: []
-        });
-        expect(equities.get(1)).toBeGreaterThan(70);
-        expect(equities.get(4)).toBeLessThan(30);
-    });
-});
-
 describe("computeEquitiesAsync", () => {
     afterEach(() => vi.unstubAllGlobals());
 
@@ -90,9 +76,8 @@ describe("computeEquitiesAsync", () => {
         await expect(computeEquitiesAsync(input)).rejects.toThrow("does not match");
     });
 
-    it("uses the SDK solver when there is no sidecar bridge", async () => {
+    it("rejects when there is no sidecar bridge", async () => {
         vi.stubGlobal("window", { electronAPI: {} });
-        const seats = await computeEquitiesAsync(input);
-        expect(seats.get(3)).toBeGreaterThan(90);
+        await expect(computeEquitiesAsync(input)).rejects.toThrow("not available");
     });
 });

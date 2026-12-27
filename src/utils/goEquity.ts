@@ -52,8 +52,3 @@ export function isGoEquityRequest(value: unknown): value is GoEquityRequest {
         Number.isSafeInteger(request.seed)
     );
 }
-
-/** Whether equity runs in the Go sidecar (the default) rather than the SDK's TypeScript solver; only VITE_GO_EQUITY=false switches back. */
-export function goEquityOn(value: string | undefined): boolean {
-    return value === undefined || value.trim().toLowerCase() !== "false";
-}

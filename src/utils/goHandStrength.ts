@@ -31,8 +31,3 @@ export function isGoHandStrengthRequest(value: unknown): value is GoHandStrength
         (request.variant === undefined || request.variant === "texas-holdem" || request.variant === "omaha")
     );
 }
-
-/** Whether the hand-strength words come from the Go sidecar (the default) rather than the SDK's TypeScript solver; only VITE_GO_HAND_STRENGTH=false switches back. */
-export function goHandStrengthOn(value: string | undefined): boolean {
-    return value === undefined || value.trim().toLowerCase() !== "false";
-}
