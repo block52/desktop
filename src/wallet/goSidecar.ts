@@ -6,6 +6,7 @@ import { app } from "electron";
 import { sidecarBinaryName } from "./sidecarBinary";
 import type { GoEquityRequest, GoEquityResult } from "../utils/goEquity";
 import type { GoHandStrengthRequest } from "../utils/goHandStrength";
+import type { FoundPgpKey } from "./types";
 
 /**
  * Client for the Go wallet sidecar (`sidecar/`, built to a `b52-wallet` binary).
@@ -160,6 +161,22 @@ export class WalletSidecar {
     async handStrength(request: GoHandStrengthRequest): Promise<string> {
         const result = (await this.call("handStrength", { hole: request.hole, board: request.board, variant: request.variant })) as { description: string };
         return result.description;
+    }
+
+    /**
+     * Encrypts text to exactly one armored PGP public key and returns that key's fingerprint with the armored
+     * message. Rejects, with the message to show, for a private key, several keys, junk, or a key that cannot encrypt.
+     */
+    async pgpEncrypt(publicKey: string, plaintext: string): Promise<{ fingerprint: string; armored: string }> {
+        return (await this.call("pgpEncrypt", { publicKey, plaintext })) as { fingerprint: string; armored: string };
+    }
+
+    /**
+     * Looks a PGP public key up by email or fingerprint, on the user's key server first ("" for none) and then the
+     * popular ones. A key server is only a directory, so the caller must show the fingerprint for the user to confirm.
+     */
+    async pgpFindKey(query: string, keyServer: string): Promise<FoundPgpKey> {
+        return (await this.call("pgpFindKey", { query, keyServer })) as FoundPgpKey;
     }
 
     stop(): void {

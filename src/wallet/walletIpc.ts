@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, net, powerMonitor, safeStorage, systemPreferences } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, powerMonitor, safeStorage, systemPreferences } from "electron";
 import type { IpcMainEvent, IpcMainInvokeEvent } from "electron";
 import path from "node:path";
 import { WalletVault } from "./vault";
@@ -7,8 +7,7 @@ import { WalletSidecar } from "./goSidecar";
 import { goSignerOn } from "./goSignerFlag";
 import { isGoEquityRequest } from "../utils/goEquity";
 import { isGoHandStrengthRequest } from "../utils/goHandStrength";
-import { createGpgTool, fingerprintOfArmored } from "./pgp";
-import { findPgpKey } from "./pgpKeyServer";
+import { createPgpTool } from "./pgp";
 import { EthWallet } from "./ethWallet";
 import { createEthChain } from "./ethChain";
 import { GASLESS_DEPOSITOR_ADDRESS, GASLESS_MIN_DEPOSIT, GASLESS_RELAYER_URL } from "../config/constants";
@@ -77,7 +76,8 @@ function isCredential(value: unknown): value is WalletCredential {
  * here; Touch ID and the password checks run on this side.
  */
 export function registerWalletIpc(): { lockWallet: () => void } {
-    const pgp = createGpgTool();
+    const sidecar = new WalletSidecar();
+    const pgp = createPgpTool((publicKey, plaintext) => sidecar.pgpEncrypt(publicKey, plaintext));
     let pgpAvailable: boolean | null = null;
     const vault = new WalletVault({ filePath: path.join(app.getPath("userData"), "wallet-vault.json"), osKeys: osKeyStore(), pgp });
     let autoLockTimer: NodeJS.Timeout | null = null;
@@ -90,7 +90,6 @@ export function registerWalletIpc(): { lockWallet: () => void } {
         return result.response === 1;
     };
 
-    const sidecar = new WalletSidecar();
     // sendTokens is signed in the sidecar unless VITE_GO_SIGNER=false. WalletSigner still asks the user in a native
     // dialog first; sending never goes through "wallet:broadcast-action", which has no such confirmation.
     const sendInGo = goSignerOn(import.meta.env.VITE_GO_SIGNER);
@@ -303,7 +302,7 @@ export function registerWalletIpc(): { lockWallet: () => void } {
     handle("wallet:find-pgp-key", async (query: unknown, keyServer: unknown) => {
         if (typeof query !== "string" || query.length > 300) throw new Error("Invalid search.");
         if (keyServer !== null && (typeof keyServer !== "string" || keyServer.length > 300)) throw new Error("Invalid key server.");
-        return findPgpKey(query, keyServer, { fetch: (url, init) => net.fetch(url, init), fingerprintOf: armored => fingerprintOfArmored(armored) });
+        return sidecar.pgpFindKey(query, keyServer === null ? "" : keyServer);
     });
 
     handle("wallet:remove-pgp-key", async () => {
