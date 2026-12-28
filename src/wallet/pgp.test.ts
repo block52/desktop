@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createGpgTool, fingerprintOf } from "./pgp";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { createPgpTool } from "./pgp";
 
 const gpgInstalled = (() => {
     try {
@@ -14,23 +14,42 @@ const gpgInstalled = (() => {
     }
 })();
 
-describe("fingerprintOf", () => {
-    const FPR = "A".repeat(40);
-    it("reads the fingerprint of a single public key", () => {
-        expect(fingerprintOf(`pub:u:255:22:1234:1:::u:::scESC:\nfpr:::::::::${FPR}:\nuid:u::::1::X::a <a@b>:\n`)).toBe(FPR);
+const noEncrypt = async () => Promise.reject(new Error("not used"));
+
+describe("createPgpTool", () => {
+    it("hands encryption to the sidecar and never starts gpg for it", async () => {
+        const encrypt = vi.fn(async () => ({ fingerprint: "AB".repeat(20), armored: "-----BEGIN PGP MESSAGE-----" }));
+        const run = vi.fn();
+        const tool = createPgpTool(encrypt, run);
+
+        expect(await tool.encryptTo("a public key", "a wallet key")).toEqual({ fingerprint: "AB".repeat(20), armored: "-----BEGIN PGP MESSAGE-----" });
+        expect(encrypt).toHaveBeenCalledExactlyOnceWith("a public key", "a wallet key");
+        expect(run).not.toHaveBeenCalled();
     });
-    it("refuses a private key", () => {
-        expect(() => fingerprintOf(`sec:u:255:22:1234:1:::u:::scESC:\nfpr:::::::::${FPR}:\n`)).toThrow(/private key/);
+
+    it("passes on the sidecar's refusal", async () => {
+        const tool = createPgpTool(async () => Promise.reject(new Error("That is a private key. Paste the public key only.")), vi.fn());
+        await expect(tool.encryptTo("x", "y")).rejects.toThrow(/private key/);
     });
-    it("refuses several keys or none", () => {
-        expect(() => fingerprintOf(`pub:u::\nfpr:::::::::${FPR}:\npub:u::\nfpr:::::::::${FPR}:\n`)).toThrow(/exactly one/);
-        expect(() => fingerprintOf("")).toThrow(/exactly one/);
+
+    it("is available only when gpg runs, because unlocking needs it", async () => {
+        expect(await createPgpTool(noEncrypt, async () => ({ code: 0, stdout: "gpg (GnuPG) 2.4", stderr: "" })).isAvailable()).toBe(true);
+        expect(await createPgpTool(noEncrypt, async () => ({ code: 2, stdout: "", stderr: "" })).isAvailable()).toBe(false);
+        expect(await createPgpTool(noEncrypt, async () => Promise.reject(new Error("gpg was not found."))).isAvailable()).toBe(false);
+    });
+
+    it("unlocks with gpg, and says so when gpg refuses", async () => {
+        const run = vi.fn(async () => ({ code: 0, stdout: "ab".repeat(32), stderr: "" }));
+        expect(await createPgpTool(noEncrypt, run).decrypt("-----BEGIN PGP MESSAGE-----")).toBe("ab".repeat(32));
+        expect(run).toHaveBeenCalledExactlyOnceWith(["--batch", "--quiet", "--decrypt"], "-----BEGIN PGP MESSAGE-----", 120_000);
+
+        const refused = createPgpTool(noEncrypt, async () => ({ code: 2, stdout: "", stderr: "decryption failed" }));
+        await expect(refused.decrypt("x")).rejects.toThrow(/could not unlock/);
     });
 });
 
-describe.skipIf(!gpgInstalled)("createGpgTool with a real gpg", () => {
+describe.skipIf(!gpgInstalled)("createPgpTool with a real gpg", () => {
     let home: string;
-    let publicKey: string;
     let previousHome: string | undefined;
 
     beforeAll(async () => {
@@ -38,7 +57,6 @@ describe.skipIf(!gpgInstalled)("createGpgTool with a real gpg", () => {
         previousHome = process.env.GNUPGHOME;
         process.env.GNUPGHOME = home;
         execFileSync("gpg", ["--batch", "--passphrase", "", "--quick-gen-key", "Test <test@example.com>", "default", "default", "never"], { stdio: "ignore" });
-        publicKey = execFileSync("gpg", ["--armor", "--export", "Test"], { encoding: "utf8" });
     }, 60_000);
 
     afterAll(async () => {
@@ -52,20 +70,13 @@ describe.skipIf(!gpgInstalled)("createGpgTool with a real gpg", () => {
         await rm(home, { recursive: true, force: true });
     });
 
-    it("encrypts to a public key and decrypts with the owner's gpg", async () => {
-        const tool = createGpgTool();
+    it("decrypts a message to the owner's key with the owner's gpg", async () => {
         const secret = "ab".repeat(32);
-        const { fingerprint, armored } = await tool.encryptTo(publicKey, secret);
-        expect(fingerprint).toMatch(/^[0-9A-F]{40}$/);
-        expect(armored).toContain("BEGIN PGP MESSAGE");
-        expect(armored).not.toContain(secret);
-        expect((await tool.decrypt(armored)).trim()).toBe(secret);
-    }, 60_000);
+        const armored = execFileSync("gpg", ["--batch", "--armor", "--trust-model", "always", "--encrypt", "--recipient", "Test"], { input: secret, encoding: "utf8" });
+        const tool = createPgpTool(noEncrypt);
 
-    it("refuses a private key and text that is not a key", async () => {
-        const tool = createGpgTool();
-        const privateKey = execFileSync("gpg", ["--armor", "--export-secret-keys", "Test"], { encoding: "utf8" });
-        await expect(tool.encryptTo(privateKey, "x")).rejects.toThrow(/public key/);
-        await expect(tool.encryptTo("hello", "x")).rejects.toThrow(/PGP public key/);
+        expect(await tool.isAvailable()).toBe(true);
+        expect((await tool.decrypt(armored)).trim()).toBe(secret);
+        await expect(tool.decrypt("not a message")).rejects.toThrow(/could not unlock/);
     }, 60_000);
 });

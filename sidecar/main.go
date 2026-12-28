@@ -13,6 +13,8 @@
 //	{"id":4,"method":"signQuery","mnemonic":"...","timestamp":123} -> {"id":4,"result":{"signature":"0x..."}}
 //	{"id":5,"method":"equity","hands":[["AS","AH"],["KS","KH"]],"board":[],"iterations":5000,"equitySeed":7} -> {"id":5,"result":{"winPercentages":[..],"tiePercentage":..,"exact":false,"runouts":5000}}
 //
+//	{"id":6,"method":"pgpEncrypt","publicKey":"-----BEGIN PGP PUBLIC KEY BLOCK-----...","plaintext":"..."} -> {"id":6,"result":{"fingerprint":"...","armored":"-----BEGIN PGP MESSAGE-----..."}}
+//
 // Errors come back as {"id":N,"error":"message"}.
 package main
 
@@ -78,6 +80,13 @@ type request struct {
 
 	// handStrength: the words for one player's hand so far (see handstrength.go). Uses Variant and Board too.
 	Hole []string `json:"hole"`
+
+	// pgpEncrypt: an armored public key, and the text to encrypt to it (see pgpkey.go).
+	PublicKey string `json:"publicKey"`
+	Plaintext string `json:"plaintext"`
+	// pgpFindKey: an email or fingerprint, and the user's own key server ("" for only the default ones).
+	Query     string `json:"query"`
+	KeyServer string `json:"keyServer"`
 }
 
 type response struct {
@@ -92,7 +101,7 @@ func main() {
 	out := bufio.NewWriter(os.Stdout)
 	defer out.Flush()
 
-	// In-flight equity calls finish (and answer) before the process exits when stdin closes.
+	// In-flight equity and key server calls finish (and answer) before the process exits when stdin closes.
 	var inflight sync.WaitGroup
 	defer inflight.Wait()
 
@@ -106,10 +115,11 @@ func main() {
 			writeResponse(out, response{Error: "bad request: " + err.Error()})
 			continue
 		}
-		if req.Method == "equity" {
+		if req.Method == "equity" || req.Method == "pgpFindKey" {
 			// Equity is the one slow, CPU-bound call (it uses several cores for up to a few hundred
-			// milliseconds). Run it on its own goroutine so a signature or broadcast queued behind it is
-			// not held up; every other method stays in arrival order.
+			// milliseconds), and a key server lookup can wait seconds on the network. Run them on their own
+			// goroutine so a signature or broadcast queued behind one is not held up; every other method
+			// stays in arrival order.
 			inflight.Add(1)
 			go func() {
 				defer inflight.Done()
@@ -172,6 +182,12 @@ func handle(req request) response {
 
 	case "handStrength":
 		return handStrength(req)
+
+	case "pgpEncrypt":
+		return pgpEncrypt(req)
+
+	case "pgpFindKey":
+		return pgpFindKey(req)
 
 	default:
 		return response{ID: req.ID, Error: fmt.Sprintf("unknown method %q", req.Method)}
