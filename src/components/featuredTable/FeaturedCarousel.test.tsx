@@ -12,9 +12,16 @@ const SCHEDULE = {
     ]
 };
 
+/** On-chain tournaments shown by the carousel; tests set this per case. */
+const onChainTournaments = vi.fn<() => unknown[]>(() => []);
+vi.mock("../../hooks/useTournaments", () => ({
+    useTournaments: () => ({ tournaments: onChainTournaments(), isLoading: false, error: "", refetch: async () => {} })
+}));
+
 afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    onChainTournaments.mockReturnValue([]);
 });
 
 const live = {
@@ -58,5 +65,32 @@ describe("FeaturedCarousel", () => {
         stubSchedule({ tournaments: [] });
         const { container } = renderCarousel(null);
         await waitFor(() => expect(container.firstChild).toBeNull());
+    });
+
+    it("prefers a registering on-chain tournament over the scheduled JSON", async () => {
+        stubSchedule(SCHEDULE);
+        onChainTournaments.mockReturnValue([
+            {
+                tournamentId: "0xaaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+                status: "registering",
+                options: { buyIn: "2000000", startTime: Date.now() + 3_600_000, maxEntrants: 9 },
+                entrants: [{ address: "b521x", status: "registered", stack: "0" }],
+                tables: [],
+                level: 0,
+                prizePool: "0",
+                payouts: [],
+                results: [],
+                intents: [],
+                seq: 0
+            }
+        ]);
+        renderCarousel(null);
+        expect(screen.getByText("Registering")).toBeTruthy();
+        expect(screen.getByText("1/9 registered", { exact: false })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Register · $2" })).toBeTruthy();
+        // The JSON schedule never appears: the on-chain tournament takes the upcoming slot.
+        expect(screen.queryByText("Ten Dollar Tuesdays")).toBeNull();
+        // One slide → the carousel renders no dot controls at all.
+        expect(screen.queryAllByRole("tab")).toHaveLength(0);
     });
 });
