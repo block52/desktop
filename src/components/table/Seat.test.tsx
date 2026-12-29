@@ -51,7 +51,7 @@ describe("Seat", () => {
         const hero = container.querySelector("[data-seat-hero]") as HTMLElement;
         expect(hero.className).toContain("folded");
 
-        rerender(<Seat {...base} isHero isFolded holeCards={["AS", "KD"]} hasWinner winner={{ amount: "100", formatted: "$1.00" }} />);
+        rerender(<Seat {...base} isHero isFolded holeCards={["AS", "KD"]} hasWinner winner={{ amount: "$1.00" }} />);
         const winningHero = container.querySelector("[data-seat-hero]") as HTMLElement;
         expect(winningHero.className).not.toContain("folded");
         expect(winningHero.className).not.toContain("lost");
