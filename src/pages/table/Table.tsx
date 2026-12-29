@@ -565,7 +565,11 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
                 currencySymbol={isTournamentBlinds ? "" : "$"}
                 buyInLabel={
                     isTournamentBlinds
-                        ? `Entry $${(Number(gameState.gameOptions.minBuyIn) / 1_000_000).toFixed(2)}`
+                        ? // A directed MTT table carries minBuyIn 0 — the entry was paid at
+                          // tournament registration, so "Entry $0.00" is a lie; show nothing.
+                          Number(gameState.gameOptions.minBuyIn) > 0
+                            ? `Entry $${(Number(gameState.gameOptions.minBuyIn) / 1_000_000).toFixed(2)}`
+                            : undefined
                         : `Buy-in $${(Number(gameState.gameOptions.minBuyIn) / 1_000_000).toFixed(2)} – $${(Number(gameState.gameOptions.maxBuyIn) / 1_000_000).toFixed(2)}`
                 }
                 wallet={

@@ -46,4 +46,14 @@ describe("Seat", () => {
         expect(timers.length).toBe(2);
         expect(timers.some(timer => timer.textContent === "8")).toBe(true);
     });
+    it("dims the folded hero — cards included — but never while winning (desktop parity with getSeatOpacityClass)", () => {
+        const { container, rerender } = render(<Seat {...base} isHero isFolded holeCards={["AS", "KD"]} />);
+        const hero = container.querySelector("[data-seat-hero]") as HTMLElement;
+        expect(hero.className).toContain("folded");
+
+        rerender(<Seat {...base} isHero isFolded holeCards={["AS", "KD"]} hasWinner winner={{ amount: "100", formatted: "$1.00" }} />);
+        const winningHero = container.querySelector("[data-seat-hero]") as HTMLElement;
+        expect(winningHero.className).not.toContain("folded");
+        expect(winningHero.className).not.toContain("lost");
+    });
 });
