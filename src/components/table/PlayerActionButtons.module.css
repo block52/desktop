@@ -410,3 +410,11 @@
     backdrop-filter: blur(12px);
     box-shadow: 0 14px 34px -12px black;
 }
+
+/* Pre-action bar (desktop#175): the pre-check pill styling, one pill per option, side by side. */
+.preActionBar {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}

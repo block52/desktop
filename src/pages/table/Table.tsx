@@ -58,7 +58,9 @@ import { getPlayerActionDisplay } from "../../utils/playerActionDisplay";
 import { getRaiseToAmount } from "@block52/poker-ui-core/utils/raiseUtils";
 import { sitOut } from "../../hooks/playerActions/sitOut";
 import { useAutoSitOutNextBB } from "../../hooks/playerActions/useAutoSitOutNextBB";
-import { isCheckFreeForPlayer } from "@block52/poker-ui-core/utils/chipUtils";
+import { isCheckFreeForPlayer, hasVoluntarilyCommittedThisRound, amountToCallMicroForPlayer } from "@block52/poker-ui-core/utils/chipUtils";
+import { preActionButtons, shouldShowPreActions, shouldClearPreAction } from "@block52/poker-ui-core/utils/preActions";
+import type { PreAction } from "@block52/poker-ui-core/utils/preActions";
 import { loadTableTheme, nextTableTheme, saveTableTheme, type TableTheme } from "../../config/tableTheme";
 import styles from "./Table.module.css";
 
@@ -119,7 +121,10 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
     const isFeedStale = connection.status !== "live";
     const turn = useTurnTimer(gameState);
     /** Pre-selected "Check": ephemeral per-round intent, not a saved setting. */
-    const [preCheckQueued, setPreCheckQueued] = useState<boolean>(false);
+    /** The armed pre-action (Check/Fold, Check, Fold, Call {amount}, Call Any, All In), or null (ui#388 parity). */
+    const [preAction, setPreAction] = useState<PreAction | null>(null);
+    /** The owed amount "Call {amount}" was armed at; a raise changing it stands the pick down (ui#875). */
+    const [armedCallMicro, setArmedCallMicro] = useState<bigint | null>(null);
     /** "Sit out next hand": an optimistic overlay on the chain's pendingSitOut, cleared when the chain reports. */
     const [sitOutNextHandOptimistic, setSitOutNextHandOptimistic] = useState<{ source: string | null; checked: boolean } | null>(null);
     /** "Sit out next big blind": held in the app until the big blind reaches the seat. */
@@ -259,6 +264,7 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
 
     const hasFoldAction = hasAction(legalActions.legalActions, PlayerActionType.FOLD);
     const hasCheckAction = hasAction(legalActions.legalActions, PlayerActionType.CHECK);
+    const hasCallAction = hasAction(legalActions.legalActions, PlayerActionType.CALL);
     const hasMuckAction = hasAction(legalActions.legalActions, PlayerActionType.MUCK);
     const hasShowAction = hasAction(legalActions.legalActions, PlayerActionType.SHOW);
     const isUsersTurn = legalActions.isPlayerTurn;
@@ -317,12 +323,23 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
 
     // Fold / check / show / muck / pre-check on the player's behalf. They share runAction's in-flight guard,
     // so they can never overlap each other or a click.
+    // Chips owed to call right now (0 when even) — drives "Call {amount}" and the
+    // fire-time stand-down guard, available before the turn when there is no CALL
+    // legal action yet (poker-ui-core chipUtils, same derivation as the web).
+    const preActionCallMicro =
+        gameState !== undefined ? amountToCallMicroForPlayer(gameState.players, localAddress, gameState.round, gameState.previousActions) : 0n;
+    const clearPreAction = () => {
+        setPreAction(null);
+        setArmedCallMicro(null);
+    };
+
     useTableAutoPlay({
         settings,
         hasFoldAction,
         hasCheckAction,
         hasMuckAction,
         hasShowAction,
+        hasCallAction,
         isUsersTurn,
         timeRemaining: turn.timeRemaining,
         isBusy: isSubmitting || isFeedStale || awaitingFrame !== null,
@@ -331,10 +348,19 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
         check: () => checkHand(tableId, currentNetwork),
         show: () => showCards(tableId, currentNetwork),
         muck: () => muckCards(tableId, currentNetwork),
-        queuedPreCheck: preCheckQueued,
-        onPreCheckResolved: () => setPreCheckQueued(false),
+        call: () => callHand(tableId, preActionCallMicro, currentNetwork),
+        preAction,
+        preActionCallGuard: { armedCallMicro, owedMicro: preActionCallMicro },
+        onPreActionResolved: clearPreAction,
         onTimedOut: showWarning
     });
+
+    // An armed pre-action is scoped to the current betting round.
+    const currentRound = gameState?.round;
+    useEffect(() => {
+        setPreAction(null);
+        setArmedCallMicro(null);
+    }, [currentRound]);
 
     // ---- Sit out (cash games only: tournament seats never sit out voluntarily) ----
     const pendingSitOut = legalActions.pendingSitOut;
@@ -370,11 +396,27 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
         gameState !== undefined &&
         myPlayer !== undefined &&
         isCheckFreeForPlayer(gameState.players, myPlayer.address, gameState.round, gameState.previousActions);
-    const showPreCheck = settings.preSelectCheck && !isUsersTurn && myPlayer?.status === PlayerStatus.ACTIVE && isCheckFree;
-    // A bet landing (or leaving the hand) before the turn arrives withdraws the intent; on the turn itself it is consumed.
-    const preCheckStillValid = showPreCheck || isUsersTurn;
-    if (preCheckQueued && !preCheckStillValid) {
-        setPreCheckQueued(false);
+    // Which pre-action buttons apply right now (ui#388): can check -> Check/Fold, Check, Call Any;
+    // owe a bet you can cover -> Fold, Call {amount}, Call Any; calling would jam -> Fold, All In;
+    // committed with nothing owed -> none (the bar hides until a raise lands).
+    const canCheckNext =
+        isCheckFree &&
+        gameState !== undefined &&
+        myPlayer !== undefined &&
+        !hasVoluntarilyCommittedThisRound(myPlayer.address, gameState.round, gameState.previousActions);
+    const preActionStackMicro = myPlayer?.stack !== undefined ? BigInt(myPlayer.stack) : 0n;
+    const owesBetNow = preActionCallMicro > 0n;
+    const preActionBtns = preActionButtons(canCheckNext, owesBetNow, owesBetNow && preActionStackMicro > 0n && preActionCallMicro >= preActionStackMicro);
+    const showPreActionBar =
+        shouldShowPreActions({ enabled: settings.preSelectCheck, isUsersTurn, playerStatus: myPlayer?.status, round: gameState?.round }) &&
+        preActionBtns.length > 0;
+    // Leaving the hand, a situation change that removed the armed button, or a raise
+    // moving an armed "Call {amount}" all withdraw the intent before the turn arrives.
+    const preActionLeftHand = shouldClearPreAction({ action: preAction, isUsersTurn, playerStatus: myPlayer?.status });
+    const preActionStale =
+        preAction !== null && !isUsersTurn && (!preActionBtns.includes(preAction) || (preAction === "call-exact" && preActionCallMicro !== armedCallMicro));
+    if (preAction !== null && (preActionLeftHand || preActionStale)) {
+        clearPreAction();
     }
     if (!hasWallet) {
         return (
@@ -816,9 +858,21 @@ const Table: React.FC<{ onOpenNav: () => void }> = ({ onOpenNav }) => {
                     pendingAction={pendingAction ?? awaitingFrame?.label ?? null}
                     activity={autoActivity}
                     bigBlind={gameState.gameOptions.bigBlind}
-                    showPreCheck={showPreCheck}
-                    preCheckQueued={preCheckQueued}
-                    onPreCheckChange={setPreCheckQueued}
+                    preActions={
+                        showPreActionBar
+                            ? {
+                                  buttons: preActionBtns,
+                                  armed: preAction,
+                                  callAmountLabel: isTournamentBlinds
+                                      ? formatChips(preActionCallMicro.toString())
+                                      : `$${microToDecimal(preActionCallMicro)}`,
+                                  onArm: action => {
+                                      setPreAction(action);
+                                      setArmedCallMicro(action === "call-exact" ? preActionCallMicro : null);
+                                  }
+                              }
+                            : undefined
+                    }
                     microPerUnit={isTournamentBlinds ? 1 : 1_000_000}
                     raiseToOffset={getRaiseToAmount(0, gameState.previousActions, gameState.round, walletAddress ?? "", isTournamentBlinds)}
                     currencySymbol={isTournamentBlinds ? "" : "$"}

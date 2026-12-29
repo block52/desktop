@@ -1,6 +1,7 @@
 import React from "react";
 import { NonPlayerActionType, PlayerActionType, hasAction } from "@block52/poker-vm-sdk";
 import type { LegalActionDTO } from "@block52/poker-vm-sdk";
+import type { PreAction } from "@block52/poker-ui-core/utils/preActions";
 import { potBetAmount } from "../../utils/potBet";
 import styles from "./PlayerActionButtons.module.css";
 
@@ -34,10 +35,13 @@ export interface PlayerActionButtonsProps {
         onToggleNextHand: () => void;
         onToggleNextBb: () => void;
     };
-    /** Offer the pre-selected "Check" box (before your turn, check is free). */
-    showPreCheck?: boolean;
-    preCheckQueued?: boolean;
-    onPreCheckChange?: (queued: boolean) => void;
+    /**
+     * The pre-action bar (ui#388 parity, desktop#175), shown while it is not the
+     * player's turn: `buttons` from preActionButtons (empty hides the bar), the
+     * armed pick, the formatted owed amount for "Call {amount}", and the arm
+     * callback (null disarms; arming is mutually exclusive).
+     */
+    preActions?: { buttons: PreAction[]; armed: PreAction | null; callAmountLabel: string; onArm: (action: PreAction | null) => void };
     /** Raw units per displayed unit: 1_000_000 for cash (micro-USDC), 1 for tournament chips. */
     microPerUnit?: number;
     /**
@@ -90,6 +94,24 @@ export function presetForPot(fraction: number, potValue: number, min: number, ma
     return clamped.toFixed(decimals);
 }
 
+/** Button copy for the pre-action bar; "call-exact" renders with the owed amount instead. */
+const PRE_ACTION_LABELS: Record<Exclude<PreAction, "call-exact">, string> = {
+    "check-fold": "Check/Fold",
+    check: "Check",
+    fold: "Fold",
+    "call-any": "Call Any",
+    "all-in": "All In"
+};
+
+const PRE_ACTION_TITLES: Record<PreAction, string> = {
+    "check-fold": "Checks when free, folds to a bet.",
+    check: "Checks when your turn comes if it is still free; a bet clears it and it is your decision.",
+    fold: "Folds when your turn comes.",
+    "call-exact": "Calls this amount only \u2014 a raise clears it and it is your decision.",
+    "call-any": "Calls whatever is owed when your turn comes.",
+    "all-in": "Calls all-in when your turn comes."
+};
+
 const PRESETS: Array<{ label: string; fraction: number }> = [
     { label: "¼ pot", fraction: 0.25 },
     { label: "½ pot", fraction: 0.5 },
@@ -112,9 +134,7 @@ export const PlayerActionButtons: React.FC<PlayerActionButtonsProps> = ({
     pendingAction = null,
     handLabel = null,
     sitOut,
-    showPreCheck = false,
-    preCheckQueued = false,
-    onPreCheckChange,
+    preActions,
     microPerUnit = 1_000_000,
     raiseToOffset = 0,
     currencySymbol = "$",
@@ -256,18 +276,26 @@ export const PlayerActionButtons: React.FC<PlayerActionButtonsProps> = ({
                 )}
             </div>
 
-            {showPreCheck && onPreCheckChange !== undefined && (
-                <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={preCheckQueued}
-                    className={`btn-ghost ${styles.preCheck} ${preCheckQueued ? styles.preCheckOn : ""}`}
-                    title="Checks for you when your turn comes if it is still free. If someone bets first this clears and it is your decision."
-                    onClick={() => onPreCheckChange(!preCheckQueued)}
-                >
-                    <span className={styles.preCheckBox}>{preCheckQueued ? "✓" : ""}</span>
-                    Check when it&apos;s my turn
-                </button>
+            {preActions !== undefined && preActions.buttons.length > 0 && (
+                <div className={styles.preActionBar} role="group" aria-label="Pre-select an action">
+                    {preActions.buttons.map(action => {
+                        const armed = preActions.armed === action;
+                        return (
+                            <button
+                                key={action}
+                                type="button"
+                                role="checkbox"
+                                aria-checked={armed}
+                                className={`btn-ghost ${styles.preCheck} ${armed ? styles.preCheckOn : ""}`}
+                                title={PRE_ACTION_TITLES[action]}
+                                onClick={() => preActions.onArm(armed ? null : action)}
+                            >
+                                <span className={styles.preCheckBox}>{armed ? "✓" : ""}</span>
+                                {action === "call-exact" ? `Call ${preActions.callAmountLabel}` : PRE_ACTION_LABELS[action]}
+                            </button>
+                        );
+                    })}
+                </div>
             )}
 
             {actionsVisible && actionsBlock}
