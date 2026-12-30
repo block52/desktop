@@ -1,12 +1,15 @@
 import React, { useMemo, useState } from "react";
 import type { GameWithFormat } from "../../hooks/useFindGames";
 import { useSngSchedule } from "../../hooks/useSngSchedule";
+import { useTournaments } from "../../hooks/useTournaments";
+import { selectUpcomingTournaments } from "../../utils/upcomingTournaments";
 import { getUpcomingSngs } from "@block52/ui-sdk";
 import FeaturedTable from "./FeaturedTable";
 import UpcomingSngSlide from "./UpcomingSngSlide";
+import UpcomingTournamentSlide from "./UpcomingTournamentSlide";
 import styles from "./FeaturedCarousel.module.css";
 
-/** Scheduled tournaments shown after the live featured table. */
+/** Upcoming tournaments shown after the live featured table. */
 const UPCOMING_COUNT = 2;
 
 interface FeaturedCarouselProps {
@@ -14,25 +17,31 @@ interface FeaturedCarouselProps {
     game: GameWithFormat | null | undefined;
 }
 
-type Slide = { kind: "live"; game: GameWithFormat } | { kind: "upcoming"; id: string };
+type Slide = { kind: "live"; game: GameWithFormat } | { kind: "chain"; id: string } | { kind: "upcoming"; id: string };
 
 /**
- * The dashboard hero: the live featured Sit & Go first, then the next scheduled tournaments, as a slider
- * with arrows and dots. A single slide renders without controls.
+ * The dashboard hero: the live featured Sit & Go first, then the next upcoming tournaments, as a slider
+ * with arrows and dots. The upcoming slots prefer real on-chain tournaments still in registration
+ * (ui#1082 phase 1); the hand-edited sng-schedule.json is only the fallback when nothing is
+ * registering on-chain. A single slide renders without controls.
  */
 const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({ game }) => {
+    const { tournaments: onChain } = useTournaments();
     const { tournaments } = useSngSchedule();
+
+    const upcomingOnChain = useMemo(() => selectUpcomingTournaments(onChain, UPCOMING_COUNT), [onChain]);
     const upcoming = useMemo(() => {
-        if (tournaments.length === 0) return [];
+        if (upcomingOnChain.length > 0 || tournaments.length === 0) return [];
         try {
             return getUpcomingSngs(tournaments, new Date(), UPCOMING_COUNT);
         } catch {
             return [];
         }
-    }, [tournaments]);
+    }, [upcomingOnChain.length, tournaments]);
 
     const slides: Slide[] = [
         ...(game !== null && game !== undefined ? [{ kind: "live", game } as const] : []),
+        ...upcomingOnChain.map(tournament => ({ kind: "chain", id: tournament.tournamentId }) as const),
         ...upcoming.map(sng => ({ kind: "upcoming", id: sng.id }) as const)
     ];
 
@@ -46,6 +55,11 @@ const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({ game }) => {
     const current =
         slide.kind === "live" ? (
             <FeaturedTable game={slide.game} />
+        ) : slide.kind === "chain" ? (
+            (() => {
+                const tournament = upcomingOnChain.find(candidate => candidate.tournamentId === slide.id);
+                return tournament !== undefined ? <UpcomingTournamentSlide tournament={tournament} /> : null;
+            })()
         ) : (
             (() => {
                 const sng = upcoming.find(candidate => candidate.id === slide.id);
