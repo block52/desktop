@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import type { PreAction } from "@block52/poker-ui-core/utils/preActions";
 import { usePreAction } from "./useAutoActions";
-import { AUTO_ACTION_DELAY_MS } from "./useLatchedDelay";
+import { AUTO_ACTION_DELAY_MS } from "@block52/ui-sdk";
 
 afterEach(() => {
     cleanup();

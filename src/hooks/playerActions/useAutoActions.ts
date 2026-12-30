@@ -1,6 +1,6 @@
 import { resolvePreAction } from "@block52/poker-ui-core/utils/preActions";
 import type { PreAction, PreActionCallGuard, PreActionLegal, ResolvedPreAction } from "@block52/poker-ui-core/utils/preActions";
-import { useLatchedDelay } from "./useLatchedDelay";
+import { useLatchedDelay } from "@block52/ui-sdk";
 
 interface AutoActionCallbacks {
     onError?: (error: Error) => void;

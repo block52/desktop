@@ -2,6 +2,7 @@ import React from "react";
 import { NonPlayerActionType, PlayerActionType, hasAction } from "@block52/poker-vm-sdk";
 import type { LegalActionDTO } from "@block52/poker-vm-sdk";
 import type { PreAction } from "@block52/poker-ui-core/utils/preActions";
+import { TickPills } from "@block52/ui-sdk";
 import { potBetAmount } from "../../utils/potBet";
 import styles from "./PlayerActionButtons.module.css";
 
@@ -276,26 +277,17 @@ export const PlayerActionButtons: React.FC<PlayerActionButtonsProps> = ({
                 )}
             </div>
 
-            {preActions !== undefined && preActions.buttons.length > 0 && (
-                <div className={styles.preActionBar} role="group" aria-label="Pre-select an action">
-                    {preActions.buttons.map(action => {
-                        const armed = preActions.armed === action;
-                        return (
-                            <button
-                                key={action}
-                                type="button"
-                                role="checkbox"
-                                aria-checked={armed}
-                                className={`btn-ghost ${styles.preCheck} ${armed ? styles.preCheckOn : ""}`}
-                                title={PRE_ACTION_TITLES[action]}
-                                onClick={() => preActions.onArm(armed ? null : action)}
-                            >
-                                <span className={styles.preCheckBox}>{armed ? "✓" : ""}</span>
-                                {action === "call-exact" ? `Call ${preActions.callAmountLabel}` : PRE_ACTION_LABELS[action]}
-                            </button>
-                        );
-                    })}
-                </div>
+            {preActions !== undefined && (
+                <TickPills
+                    label="Pre-select an action"
+                    options={preActions.buttons.map(action => ({
+                        value: action,
+                        label: action === "call-exact" ? `Call ${preActions.callAmountLabel}` : PRE_ACTION_LABELS[action],
+                        title: PRE_ACTION_TITLES[action]
+                    }))}
+                    value={preActions.armed}
+                    onChange={preActions.onArm}
+                />
             )}
 
             {actionsVisible && actionsBlock}
