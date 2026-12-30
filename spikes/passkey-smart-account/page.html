@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Passkey spike</title>
+<body style="font: 14px system-ui; background:#111; color:#eee; padding:24px; max-width:640px">
+<h2>Passkey smart-account spike (desktop#177)</h2>
+<button id="enroll" style="font-size:16px; padding:8px 16px">1 · Enroll passkey (Touch ID)</button>
+<button id="sign" style="font-size:16px; padding:8px 16px" disabled>2 · Sign test userOpHash</button>
+<pre id="log" style="white-space:pre-wrap"></pre>
+<script>
+const log = m => document.getElementById("log").textContent += m + "\n";
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+let credId = null;
+// A fixed fake userOpHash: 32 bytes of 0x42 — the Go verifier expects this exact challenge.
+const CHALLENGE = new Uint8Array(32).fill(0x42);
+
+document.getElementById("enroll").onclick = async () => {
+  try {
+    const cred = await navigator.credentials.create({ publicKey: {
+      rp: { name: "B52 spike", id: "localhost" },
+      user: { id: new Uint8Array(16), name: "spike", displayName: "spike" },
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+      authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
+      extensions: { prf: {} }
+    }});
+    credId = cred.rawId;
+    const prf = cred.getClientExtensionResults().prf;
+    log("ENROLLED ✓  authenticator attached: " + cred.authenticatorAttachment);
+    log("PRF extension enabled: " + JSON.stringify(prf ?? null) + " (informational — option B uses plain assertions)");
+    await fetch("/enroll", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({
+      attestationObject: b64u(cred.response.attestationObject),
+      clientDataJSON: b64u(cred.response.clientDataJSON)
+    })});
+    document.getElementById("sign").disabled = false;
+  } catch (e) { log("ENROLL FAILED ✗  " + e.name + ": " + e.message); }
+};
+
+document.getElementById("sign").onclick = async () => {
+  try {
+    const assertion = await navigator.credentials.get({ publicKey: {
+      rpId: "localhost",
+      challenge: CHALLENGE,
+      allowCredentials: [{ type: "public-key", id: credId }],
+      userVerification: "required"
+    }});
+    const r = assertion.response;
+    log("ASSERTION ✓ — sending to Go verifier…");
+    const res = await fetch("/verify", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({
+      authenticatorData: b64u(r.authenticatorData),
+      clientDataJSON: b64u(r.clientDataJSON),
+      signature: b64u(r.signature)
+    })});
+    log("GO VERIFIER: " + await res.text());
+  } catch (e) { log("ASSERTION FAILED ✗  " + e.name + ": " + e.message); }
+};
+</script>
