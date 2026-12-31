@@ -71,7 +71,7 @@
   "resolutions": {
     "axios": "^1.22.0",
     "protobufjs": "^7.6.1",
-    "ws": "^8.23.0",
+    "ws": "^8.23.2",
     "follow-redirects": "^1.16.2",
     "semver": "^7.8.6",
     "es-toolkit": "^1.53.1"
