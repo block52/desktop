@@ -12,7 +12,6 @@ function installBridge(describeHand: Bridge["describe"]): void {
 
 afterEach(() => {
     window.electronAPI = undefined;
-    vi.unstubAllEnvs();
     vi.restoreAllMocks();
 });
 
@@ -65,19 +64,8 @@ describe("useHandStrength", () => {
         expect(result.current).toBeNull();
     });
 
-    it("uses the SDK when VITE_GO_HAND_STRENGTH is false", () => {
-        vi.stubEnv("VITE_GO_HAND_STRENGTH", "false");
-        const describeHand = vi.fn<Bridge["describe"]>();
-        installBridge(describeHand);
-
-        const { result } = renderHook(() => useHandStrength(["AS", "AD"], [], undefined));
-
-        expect(result.current).toBe("Pocket Aces");
-        expect(describeHand).not.toHaveBeenCalled();
-    });
-
-    it("uses the SDK outside Electron", () => {
+    it("shows nothing outside Electron, where there is no sidecar", () => {
         const { result } = renderHook(() => useHandStrength(["AS", "7D"], ["AH", "2C", "9D"], undefined));
-        expect(result.current).toBe("Pair of Aces");
+        expect(result.current).toBeNull();
     });
 });

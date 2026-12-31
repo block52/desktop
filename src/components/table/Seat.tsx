@@ -328,8 +328,10 @@ export const Seat: React.FC<SeatProps> = ({
             </div>
         ) : null;
     if (isHero) {
+        // Same dim precedence as the web's getSeatOpacityClass (poker-ui-core): the winner branch
+        // outranks folded, so a folded hero dims to 0.6 — cards included — but never while winning.
         return (
-            <div ref={boxRef} data-seat-hero className={`${styles.seat} ${styles.hero} ${hasWinner === true && winner === undefined ? styles.lost : ""}`} style={style}>
+            <div ref={boxRef} data-seat-hero className={`${styles.seat} ${styles.hero} ${hasWinner === true ? (winner === undefined ? styles.lost : "") : isFolded === true ? styles.folded : ""}`} style={style}>
                 {winner !== undefined ? <Ripple kind="win" hero /> : isActive === true && <Ripple kind="turn" hero />}
                 {hasCards && (
                     <div className={styles.heroCards}>
