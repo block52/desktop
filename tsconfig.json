@@ -12,7 +12,6 @@
     "noFallthroughCasesInSwitch": true,
     "moduleDetection": "force",
     "sourceMap": true,
-    "baseUrl": ".",
     "outDir": "dist",
     "moduleResolution": "bundler",
     "resolveJsonModule": true
