@@ -201,10 +201,10 @@
     long "^5.3.2"
     tslib "^2.6.0"
 
-"@block52/ui-sdk@0.3.0":
-  version "0.3.0"
-  resolved "https://registry.yarnpkg.com/@block52/ui-sdk/-/ui-sdk-0.3.0.tgz#8ba3c380a7322c5b47eaf16c8d9bacfa76eddaac"
-  integrity sha512-GilGfYUFRXzeNGnGMgu7n/HUzjUQ79eB0Lp32wjBc3BVmeb9m1S8ud4kdmLifCImcgdIN0EsfvWc75wqfnyLFg==
+"@block52/ui-sdk@0.5.0":
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/@block52/ui-sdk/-/ui-sdk-0.5.0.tgz#eaf88ccef8dcc4012eb1c042f1648770d1864b39"
+  integrity sha512-AuZTI4X4K4G5Ojnk04/x31i2PXz6g/BsrR6H567DhbpjShHJfcPN1NP5Ol/m2/in0Kcu9fKC1mP+CCkSDsvScg==
 
 "@bufbuild/protobuf@^2.10.0":
   version "2.12.0"

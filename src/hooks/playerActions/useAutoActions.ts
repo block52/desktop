@@ -1,4 +1,6 @@
-import { useLatchedDelay } from "./useLatchedDelay";
+import { resolvePreAction } from "@block52/poker-ui-core/utils/preActions";
+import type { PreAction, PreActionCallGuard, PreActionLegal, ResolvedPreAction } from "@block52/poker-ui-core/utils/preActions";
+import { useLatchedDelay } from "@block52/ui-sdk";
 
 interface AutoActionCallbacks {
     onError?: (error: Error) => void;
@@ -76,26 +78,36 @@ export function useAutoMuck(args: {
 }
 
 /**
- * Pre-selected "Check": when the player queued it and action reaches them with CHECK still free, check once.
- * It can only ever check, never fold: if a bet slipped in (or the player already acted by hand) the intent
- * resolves without acting and the player takes their normal turn.
+ * The armed pre-action (Check/Fold, Check, Fold, Call {amount}, Call Any, All In — ui#388): fires exactly once
+ * on the rising edge of the player's turn, resolving against the legal actions AT FIRE TIME. When nothing
+ * resolves (a bet slipped in under an armed Check, the player already acted by hand, or a raise stood a
+ * "Call {amount}" down — ui#875) the intent is consumed without acting and the player takes their normal turn.
  */
-export function usePreCheck(args: {
-    queued: boolean;
-    hasCheckAction: boolean;
+export function usePreAction(args: {
+    /** The armed pre-action, or null when nothing is armed. */
+    action: PreAction | null;
+    legal: PreActionLegal;
+    /** What "Call {amount}" was armed at vs what is owed now; checked at fire time (ui#875). */
+    callGuard: PreActionCallGuard;
     isUsersTurn: boolean;
     isBusy: boolean;
     check: () => Promise<unknown>;
+    fold: () => Promise<unknown>;
+    call: () => Promise<unknown>;
     onResolved: () => void;
-    onSubmitted?: () => void;
+    onSubmitted?: (action: ResolvedPreAction) => void;
 } & AutoActionCallbacks): void {
-    const { queued, hasCheckAction, isUsersTurn, isBusy, check, onResolved, onSubmitted, onError } = args;
+    const { action, legal, callGuard, isUsersTurn, isBusy, check, fold, call, onResolved, onSubmitted, onError } = args;
 
-    useLatchedDelay(queued && isUsersTurn, !isUsersTurn, () => {
-        if (hasCheckAction && !isBusy) {
-            check().then(() => onSubmitted?.()).catch(err => onError?.(toError(err)));
+    useLatchedDelay(action !== null && isUsersTurn, !isUsersTurn, () => {
+        if (action !== null && !isBusy) {
+            const resolved = resolvePreAction(action, legal, callGuard);
+            const act = resolved === "check" ? check : resolved === "fold" ? fold : resolved === "call" ? call : null;
+            if (act !== null && resolved !== null) {
+                act().then(() => onSubmitted?.(resolved)).catch(err => onError?.(toError(err)));
+            }
         }
-        // Consumed either way: the box must not stay ticked.
+        // Consumed either way: the armed button must not stay ticked (ui#605).
         onResolved();
         return true;
     });

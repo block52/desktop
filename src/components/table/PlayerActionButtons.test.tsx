@@ -139,3 +139,41 @@ describe("PlayerActionButtons", () => {
         expect(screen.queryByRole("button", { name: "Fold" })).toBeNull();
     });
 });
+
+describe("pre-action bar", () => {
+    const bar = (armed: "check" | "check-fold" | "call-exact" | null, onArm = vi.fn()) => ({
+        buttons: ["check-fold", "check", "call-any"] as never,
+        armed: armed as never,
+        callAmountLabel: "$0.60",
+        onArm
+    });
+
+    it("renders one pill per button and arms on click", () => {
+        const onArm = vi.fn();
+        render(<PlayerActionButtons {...BASE_PROPS} isPlayerTurn={false} preActions={bar(null, onArm)} />);
+        expect(screen.getByRole("checkbox", { name: "Check/Fold" })).toBeTruthy();
+        expect(screen.getByRole("checkbox", { name: "Call Any" })).toBeTruthy();
+        fireEvent.click(screen.getByRole("checkbox", { name: "Check/Fold" }));
+        expect(onArm).toHaveBeenCalledWith("check-fold");
+    });
+
+    it("clicking the armed pill disarms it", () => {
+        const onArm = vi.fn();
+        render(<PlayerActionButtons {...BASE_PROPS} isPlayerTurn={false} preActions={bar("check", onArm)} />);
+        const armed = screen.getByRole("checkbox", { name: /Check$/ });
+        expect(armed.getAttribute("aria-checked")).toBe("true");
+        fireEvent.click(armed);
+        expect(onArm).toHaveBeenCalledWith(null);
+    });
+
+    it("labels Call {amount} with the owed amount", () => {
+        render(
+            <PlayerActionButtons
+                {...BASE_PROPS}
+                isPlayerTurn={false}
+                preActions={{ buttons: ["fold", "call-exact", "call-any"] as never, armed: null, callAmountLabel: "$0.60", onArm: vi.fn() }}
+            />
+        );
+        expect(screen.getByRole("checkbox", { name: "Call $0.60" })).toBeTruthy();
+    });
+});
